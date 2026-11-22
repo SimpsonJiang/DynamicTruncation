@@ -105,7 +105,7 @@ class ReconstructionLossTest(unittest.TestCase):
         x, y = torch.randn(6, 8), torch.randn(6, 13, dtype=torch.float64)
         functions = (
             lambda a, b, mask: barlow_loss(a, b[:, :8].float(), 0.05, mask),
-            lambda a, b, mask: head.training_loss(a, b, mask, validate=False),
+            lambda a, b, mask: head.loss(a.double(), b, mask),
         )
         for function in functions:
             graphs = []
@@ -119,3 +119,41 @@ class ReconstructionLossTest(unittest.TestCase):
                 mask = torch.arange(6) < count
                 self.assertTrue(torch.isfinite(compiled(x, y, mask)))
             self.assertEqual(len(graphs), 1)
+
+    def test_compiled_training_preserves_eager_statistics_and_gradients(self):
+        for quaternion in (False, True):
+            with self.subTest(quaternion=quaternion):
+                head = self.decoder(quaternion)
+                reference = copy.deepcopy(head)
+                graphs = []
+
+                def backend(graph, example_inputs):
+                    graphs.append(graph)
+                    return graph.forward
+
+                compiled = torch.compile(
+                    lambda a, b, mask: head.training_loss(a, b, mask, validate=False), backend=backend
+                )
+                graph_count = None
+                updates = 0
+                for count in (0, 1, 3, 6, 2, 0):
+                    x = torch.randn(6, 8, requires_grad=True)
+                    ref_x = x.detach().clone().requires_grad_(True)
+                    y = torch.randn(6, head.codec.core_dim, dtype=torch.float64)
+                    mask = torch.arange(6) < count
+                    actual = compiled(x, y, mask)
+                    expected = reference.training_loss(ref_x, y, mask)
+                    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+                    actual_grads = torch.autograd.grad(actual, (x, *head.parameters()))
+                    expected_grads = torch.autograd.grad(expected, (ref_x, *reference.parameters()))
+                    for got, want in zip(actual_grads, expected_grads):
+                        torch.testing.assert_close(got, want, rtol=0, atol=0)
+                    updates += count > 0
+                    self.assertEqual(int(head.norm_updates), updates)
+                    for name, value in head.state_dict().items():
+                        torch.testing.assert_close(value, reference.state_dict()[name], rtol=0, atol=0)
+                    if graph_count is None:
+                        graph_count = len(graphs)
+                        self.assertGreater(graph_count, 0)
+                    else:
+                        self.assertEqual(len(graphs), graph_count)

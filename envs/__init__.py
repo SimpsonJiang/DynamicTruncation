@@ -3,26 +3,34 @@ import atexit
 from . import parallel, wrappers
 
 
-def make_envs(config, *, physics=False):
+def make_envs(config, *, physics=False, eval_at_last=False):
     suite = config.task.split("_", 1)[0]
     if physics and suite != "dmc":
         raise ValueError("Online physics labels and reconstruction require DMC")
 
     if suite == "isaaclab":
+        if eval_at_last:
+            raise ValueError("eval_at_last requires separate evaluation environments, which IsaacLab does not support")
         return _make_isaaclab_envs(config)
 
     def env_constructor(idx):
         return lambda: make_env(config, idx, physics=physics)
 
     train_envs = parallel.ParallelEnv(env_constructor, config.env_num, config.device, physics=physics)
-    eval_envs = (
-        parallel.ParallelEnv(lambda idx: lambda: make_env(config, idx), config.eval_episode_num, config.device)
-        if config.eval_episode_num > 0
-        else None
-    )
+    eval_envs = None if eval_at_last else make_eval_envs(config)
     obs_space = train_envs.observation_space
     act_space = train_envs.action_space
     return train_envs, eval_envs, obs_space, act_space
+
+
+def make_eval_envs(config, *, episodes=None):
+    """Create evaluation workers separately, including after training has finished."""
+    count = int(config.eval_episode_num if episodes is None else episodes)
+    if count <= 0:
+        return None
+    if config.task.startswith("isaaclab_"):
+        raise ValueError("IsaacLab does not support separate evaluation environments")
+    return parallel.ParallelEnv(lambda idx: lambda: make_env(config, idx), count, config.device)
 
 
 def _make_isaaclab_envs(config):

@@ -16,6 +16,7 @@ class OnlineTrainer:
         self.steps = int(config.steps)
         self.pretrain = int(config.pretrain)
         self.eval_every = int(config.eval_every)
+        self.eval_at_last = bool(config.get("eval_at_last", False))
         self.eval_episode_num = int(config.eval_episode_num)
         self.video_pred_log = bool(config.video_pred_log)
         self.params_hist_log = bool(config.params_hist_log)
@@ -49,7 +50,7 @@ class OnlineTrainer:
         if final:
             (directory / "reconstruction_summary.json").write_text(json.dumps(reconstruction.metrics(), indent=2))
 
-    def eval(self, agent, train_step):
+    def eval(self, agent, train_step, *, final=False):
         """Run evaluation episodes.
 
         For CPU-based environments (``ParallelEnv``), stepping is executed on
@@ -102,6 +103,16 @@ class OnlineTrainer:
         cache = torch.stack(cache, dim=1) if len(cache) else None
         self.logger.scalar("episode/eval_score", returns.mean())
         self.logger.scalar("episode/eval_length", steps.to(torch.float32).mean())
+        if final:
+            scores = returns.double()
+            mean, variance = scores.mean().item(), scores.var(unbiased=False).item()
+            self.logger.scalar("episode/eval_score", mean)
+            self.logger.scalar("episode/eval_score_variance", variance)
+            self.logger.scalar("episode/eval_episodes", envs.env_num)
+            print(
+                f"Final evaluation ({envs.env_num} episodes): return mean={mean:.6f}, variance={variance:.6f}",
+                flush=True,
+            )
         for key, value in log_metrics.items():
             if key == "log_success":
                 value = torch.clip(value, max=1.0)  # make sure 1.0 for success episode
@@ -159,7 +170,12 @@ class OnlineTrainer:
         act = agent_state["prev_action"].clone()
         while step < self.steps:
             # Evaluation
-            if self._should_eval(step) and self.eval_episode_num > 0 and self.eval_envs is not None:
+            if (
+                not self.eval_at_last
+                and self._should_eval(step)
+                and self.eval_episode_num > 0
+                and self.eval_envs is not None
+            ):
                 self.eval(agent, step)
             # Save metrics
             if done.any():

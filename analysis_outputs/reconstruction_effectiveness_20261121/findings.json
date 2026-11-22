@@ -1,0 +1,918 @@
+{
+  "tasks": {
+    "finger_spin": {
+      "restore_attempts": 3456,
+      "rejected_at_restore": 98,
+      "rejected_restore_pct": 2.8356481481481484,
+      "mean_reconstruction_interaction_pct": 6.280617339526408,
+      "late_mean_batch_reconstruction_pct": 5.847825296134971,
+      "ordinary_guard_false_reject_pct_range": [
+        0.0,
+        0.01999360204734485
+      ],
+      "normalized_physics_train_loss_pre": 0.026075461127523642,
+      "normalized_physics_train_loss_late": 0.03894301193455855,
+      "restore_penetration_depth_median_m": 0.06196686071827958,
+      "restore_penetration_depth_p90_m": 0.06934533394768538,
+      "restore_penetration_threshold_ratio_median": 1.14297899653972,
+      "common_geometry_pairs": [
+        [
+          "fingertip / cap1",
+          55
+        ],
+        [
+          "fingertip / cap2",
+          43
+        ]
+      ],
+      "large_penetration_examples": [
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advoff_f64_H15/dmc_finger_spin_proprio_s42_1120/reconstruction_rejections.jsonl",
+          "line": 1,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            4,
+            5
+          ],
+          "geom_names": [
+            "fingertip",
+            "cap1"
+          ],
+          "depth": 0.06999999999999998,
+          "threshold": 0.05476995661304295,
+          "reason": "penetration",
+          "slot": 3,
+          "env_step": 148132,
+          "origin": [
+            64,
+            80
+          ]
+        },
+        {
+          "file": "logdir/CQ_wasser_symlog_advoff_f64_H15/dmc_finger_spin_proprio_s1_1120/reconstruction_rejections.jsonl",
+          "line": 2,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            4,
+            5
+          ],
+          "geom_names": [
+            "fingertip",
+            "cap1"
+          ],
+          "depth": 0.06999999999999998,
+          "threshold": 0.05592430820146731,
+          "reason": "penetration",
+          "slot": 5,
+          "env_step": 211186,
+          "origin": [
+            210,
+            12
+          ]
+        },
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_proprio_s100_1120/reconstruction_rejections.jsonl",
+          "line": 8,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            4,
+            5
+          ],
+          "geom_names": [
+            "fingertip",
+            "cap1"
+          ],
+          "depth": 0.06999999999999992,
+          "threshold": 0.05580637797480077,
+          "reason": "penetration",
+          "slot": 7,
+          "env_step": 267412,
+          "origin": [
+            43,
+            356
+          ]
+        }
+      ],
+      "all_grad_to_wm_false": true
+    },
+    "hopper_hop": {
+      "restore_attempts": 3629,
+      "rejected_at_restore": 1323,
+      "rejected_restore_pct": 36.45632405621383,
+      "mean_reconstruction_interaction_pct": 4.345747516443332,
+      "late_mean_batch_reconstruction_pct": 4.073411693344966,
+      "ordinary_guard_false_reject_pct_range": [
+        0.03598848368522073,
+        0.6477927063339731
+      ],
+      "normalized_physics_train_loss_pre": 0.029345683054998517,
+      "normalized_physics_train_loss_late": 0.026723545125798515,
+      "restore_penetration_depth_median_m": 0.08856329730893647,
+      "restore_penetration_depth_p90_m": 0.2501146053779167,
+      "restore_penetration_threshold_ratio_median": 2.645239279875132,
+      "common_geometry_pairs": [
+        [
+          "floor / foot",
+          986
+        ],
+        [
+          "floor / thigh",
+          175
+        ],
+        [
+          "floor / torso",
+          85
+        ],
+        [
+          "floor / calf",
+          25
+        ],
+        [
+          "floor / nose",
+          20
+        ]
+      ],
+      "large_penetration_examples": [
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1120/reconstruction_rejections.jsonl",
+          "line": 9,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            6
+          ],
+          "geom_names": [
+            "floor",
+            "foot"
+          ],
+          "depth": 0.8262410513148006,
+          "threshold": 0.03466150473826057,
+          "reason": "penetration",
+          "slot": 8,
+          "env_step": 175994,
+          "origin": [
+            57,
+            53
+          ]
+        },
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1120/reconstruction_rejections.jsonl",
+          "line": 84,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            6
+          ],
+          "geom_names": [
+            "floor",
+            "foot"
+          ],
+          "depth": 0.6452377213992099,
+          "threshold": 0.03522690405707658,
+          "reason": "penetration",
+          "slot": 5,
+          "env_step": 343418,
+          "origin": [
+            13,
+            371
+          ]
+        },
+        {
+          "file": "logdir/CQ_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1120/reconstruction_rejections.jsonl",
+          "line": 40,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            6
+          ],
+          "geom_names": [
+            "floor",
+            "foot"
+          ],
+          "depth": 0.6114106129673538,
+          "threshold": 0.03689812328613631,
+          "reason": "penetration",
+          "slot": 10,
+          "env_step": 290002,
+          "origin": [
+            22,
+            473
+          ]
+        }
+      ],
+      "all_grad_to_wm_false": true
+    },
+    "quadruped_run": {
+      "restore_attempts": 2537,
+      "rejected_at_restore": 1701,
+      "rejected_restore_pct": 67.04769412692156,
+      "mean_reconstruction_interaction_pct": 1.6037730292431889,
+      "late_mean_batch_reconstruction_pct": 1.383610797171114,
+      "ordinary_guard_false_reject_pct_range": [
+        0.09596928982725528,
+        0.49984005118362124
+      ],
+      "normalized_physics_train_loss_pre": 0.0667465278141511,
+      "normalized_physics_train_loss_late": 0.11673008667474442,
+      "restore_penetration_depth_median_m": 0.11770357308130651,
+      "restore_penetration_depth_p90_m": 0.3867389704174718,
+      "restore_penetration_threshold_ratio_median": 6.518590438458834,
+      "common_geometry_pairs": [
+        [
+          "floor / toe_front_right",
+          212
+        ],
+        [
+          "floor / thigh_back_left",
+          207
+        ],
+        [
+          "floor / toe_front_left",
+          185
+        ],
+        [
+          "floor / toe_back_left",
+          175
+        ],
+        [
+          "floor / thigh_front_right",
+          174
+        ]
+      ],
+      "large_penetration_examples": [
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advpositive_only_f64_H15/dmc_quadruped_run_proprio_s1_1120/reconstruction_rejections.jsonl",
+          "line": 74,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            7
+          ],
+          "geom_names": [
+            "floor",
+            "toe_front_left"
+          ],
+          "depth": 0.7879199166652665,
+          "threshold": 0.021940295085571312,
+          "reason": "penetration",
+          "slot": 4,
+          "env_step": 372048,
+          "origin": [
+            362,
+            78
+          ]
+        },
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advoff_f64_H15/dmc_quadruped_run_proprio_s1_1120/reconstruction_rejections.jsonl",
+          "line": 25,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            19
+          ],
+          "geom_names": [
+            "floor",
+            "toe_back_left"
+          ],
+          "depth": 0.6959677408403208,
+          "threshold": 0.021977408823692996,
+          "reason": "penetration",
+          "slot": 5,
+          "env_step": 223994,
+          "origin": [
+            207,
+            289
+          ]
+        },
+        {
+          "file": "logdir/CC_recon_wasser_symlog_advoff_f64_H15/dmc_quadruped_run_proprio_s42_1120/reconstruction_rejections.jsonl",
+          "line": 41,
+          "message": "penetration",
+          "phase": "restore",
+          "branch_step": 0,
+          "geom_pair": [
+            0,
+            19
+          ],
+          "geom_names": [
+            "floor",
+            "toe_back_left"
+          ],
+          "depth": 0.6917312645334671,
+          "threshold": 0.019120080444325994,
+          "reason": "penetration",
+          "slot": 5,
+          "env_step": 245292,
+          "origin": [
+            71,
+            9
+          ]
+        }
+      ],
+      "all_grad_to_wm_false": true
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "CC off",
+      "task": "finger_spin",
+      "reference_final_mean": 933.433349609375,
+      "reconstruction_final_mean": 789.433349609375,
+      "final_change_pct": -15.426918275446377,
+      "100000": {
+        "reference": 521.433349609375,
+        "rec": 518.6666768391927
+      },
+      "200000": {
+        "reference": 880.2000122070312,
+        "rec": 680.2000122070312
+      },
+      "300000": {
+        "reference": 871.4000040690104,
+        "rec": 744.1333414713541
+      },
+      "400000": {
+        "reference": 921.3333536783854,
+        "rec": 753.1333414713541
+      },
+      "500000": {
+        "reference": 933.433349609375,
+        "rec": 789.433349609375
+      },
+      "train/action_entropy": {
+        "reference_late_mean": -1.7668502186283923,
+        "rec_late_mean": -1.766940759890007
+      },
+      "train/val": {
+        "reference_late_mean": 607.413788766572,
+        "rec_late_mean": 537.2283755215732
+      },
+      "train/rew": {
+        "reference_late_mean": 1.508644197926377,
+        "rec_late_mean": 1.392756422360738
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 1.664297306176388,
+        "rec_late_mean": 1.3895669272451692
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.12657321289633258,
+        "rec_late_mean": 0.12436459371537874
+      },
+      "train/loss/value": {
+        "reference_late_mean": 1.182958048401457,
+        "rec_late_mean": 0.7387907568252449
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.2690486564780727,
+        "rec_late_mean": 0.8187113327510428
+      },
+      "saved_control_differences": {
+        "ensemble_type": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "categorical",
+            "categorical",
+            "categorical"
+          ]
+        },
+        "advantage_mode": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "off",
+            "off",
+            "off"
+          ]
+        }
+      }
+    },
+    {
+      "reference": "CC off",
+      "task": "hopper_hop",
+      "reference_final_mean": 110.09160995483398,
+      "reconstruction_final_mean": 113.76570256551106,
+      "final_change_pct": 3.33730482475858,
+      "100000": {
+        "reference": 0.25810071888069314,
+        "rec": 0.3828403993199269
+      },
+      "200000": {
+        "reference": 4.2480294319490595,
+        "rec": 11.986487438281378
+      },
+      "300000": {
+        "reference": 39.68032503128052,
+        "rec": 14.209140406300625
+      },
+      "400000": {
+        "reference": 82.49404207865398,
+        "rec": 87.39367930094402
+      },
+      "500000": {
+        "reference": 110.09160995483398,
+        "rec": 113.76570256551106
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 1.183538815740383,
+        "rec_late_mean": 1.012907909398729
+      },
+      "train/val": {
+        "reference_late_mean": 68.21276011611477,
+        "rec_late_mean": 70.88262604944633
+      },
+      "train/rew": {
+        "reference_late_mean": 0.06379354496708732,
+        "rec_late_mean": 0.05705078771244174
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 2.027853248697339,
+        "rec_late_mean": 1.7670544837460371
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.046594351258439325,
+        "rec_late_mean": 0.0437468752111961
+      },
+      "train/loss/value": {
+        "reference_late_mean": 1.0384156171119574,
+        "rec_late_mean": 1.025991240234086
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.1385384978670061,
+        "rec_late_mean": 1.1091537439461912
+      },
+      "saved_control_differences": {
+        "ensemble_type": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "categorical",
+            "categorical",
+            "categorical"
+          ]
+        },
+        "advantage_mode": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "off",
+            "off",
+            "off"
+          ]
+        }
+      }
+    },
+    {
+      "reference": "CC off",
+      "task": "quadruped_run",
+      "reference_final_mean": 186.39120483398438,
+      "reconstruction_final_mean": 159.30329386393228,
+      "final_change_pct": -14.532826800587962,
+      "100000": {
+        "reference": 162.59800084431967,
+        "rec": 94.77114232381184
+      },
+      "200000": {
+        "reference": 156.3479232788086,
+        "rec": 65.42079003651936
+      },
+      "300000": {
+        "reference": 146.67318216959634,
+        "rec": 86.49909083048503
+      },
+      "400000": {
+        "reference": 140.09824562072754,
+        "rec": 75.37600835164388
+      },
+      "500000": {
+        "reference": 186.39120483398438,
+        "rec": 159.30329386393228
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 12.661364430730993,
+        "rec_late_mean": -1.1892497058619151
+      },
+      "train/val": {
+        "reference_late_mean": 170.99095928307736,
+        "rec_late_mean": 335.88266407359737
+      },
+      "train/rew": {
+        "reference_late_mean": 0.23554701256481084,
+        "rec_late_mean": 0.2721297994933345
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 13.610183874766031,
+        "rec_late_mean": 7.482852263884111
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.4295533985802622,
+        "rec_late_mean": 0.3305613976536375
+      },
+      "train/loss/value": {
+        "reference_late_mean": 1.022200287291498,
+        "rec_late_mean": 0.9424322184288142
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.170590602087252,
+        "rec_late_mean": 1.0396371763764005
+      },
+      "saved_control_differences": {
+        "ensemble_type": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "categorical",
+            "categorical",
+            "categorical"
+          ]
+        },
+        "advantage_mode": {
+          "reference": [
+            null,
+            null,
+            null
+          ],
+          "rec": [
+            "off",
+            "off",
+            "off"
+          ]
+        }
+      }
+    },
+    {
+      "reference": "CQ off",
+      "task": "finger_spin",
+      "reference_final_mean": 788.9666951497396,
+      "reconstruction_final_mean": 690.9000040690104,
+      "final_change_pct": -12.429763091852308,
+      "100000": {
+        "reference": 574.1000162760416,
+        "rec": 388.6000061035156
+      },
+      "200000": {
+        "reference": 747.433349609375,
+        "rec": 487.36667887369794
+      },
+      "300000": {
+        "reference": 770.3000081380209,
+        "rec": 623.933349609375
+      },
+      "400000": {
+        "reference": 788.5333455403646,
+        "rec": 670.7333577473959
+      },
+      "500000": {
+        "reference": 788.9666951497396,
+        "rec": 690.9000040690104
+      },
+      "train/action_entropy": {
+        "reference_late_mean": -1.7668155034383137,
+        "rec_late_mean": -1.7503047025564946
+      },
+      "train/val": {
+        "reference_late_mean": 527.3442165490352,
+        "rec_late_mean": 456.4785623261423
+      },
+      "train/rew": {
+        "reference_late_mean": 1.366779312942967,
+        "rec_late_mean": 1.1803716520468395
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 1.9175094420259648,
+        "rec_late_mean": 1.718936436104052
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.1427252454062303,
+        "rec_late_mean": 0.11550940528060451
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.7241245476585446,
+        "rec_late_mean": 0.5980653376741842
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.1913269830472542,
+        "rec_late_mean": 0.9751218701853896
+      },
+      "saved_control_differences": {}
+    },
+    {
+      "reference": "CQ off",
+      "task": "hopper_hop",
+      "reference_final_mean": 114.47071568171184,
+      "reconstruction_final_mean": 14.486277878284454,
+      "final_change_pct": -87.34499230478838,
+      "100000": {
+        "reference": 2.7297253848519176,
+        "rec": 0.27049632246295613
+      },
+      "200000": {
+        "reference": 24.26091268658638,
+        "rec": 0.18392219316835204
+      },
+      "300000": {
+        "reference": 43.564334668995194,
+        "rec": 0.07657413184642792
+      },
+      "400000": {
+        "reference": 71.72260747353236,
+        "rec": 0.17350969959322052
+      },
+      "500000": {
+        "reference": 114.47071568171184,
+        "rec": 14.486277878284454
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 1.6177434799346058,
+        "rec_late_mean": 4.404821455930219
+      },
+      "train/val": {
+        "reference_late_mean": 66.14044239864486,
+        "rec_late_mean": 2.403138785446627
+      },
+      "train/rew": {
+        "reference_late_mean": 0.08697736694042484,
+        "rec_late_mean": 0.0024608380312380954
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 2.196389723907817,
+        "rec_late_mean": 1.6274684631463252
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.05513936905878258,
+        "rec_late_mean": 0.001535644115922912
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.49966212542671146,
+        "rec_late_mean": 0.36777019387844834
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 0.6055631664666262,
+        "rec_late_mean": 0.3986222111817563
+      },
+      "saved_control_differences": {}
+    },
+    {
+      "reference": "CQ off",
+      "task": "quadruped_run",
+      "reference_final_mean": 298.3454895019531,
+      "reconstruction_final_mean": 175.9345245361328,
+      "final_change_pct": -41.02993652431904,
+      "100000": {
+        "reference": 140.0141855875651,
+        "rec": 130.59534962972006
+      },
+      "200000": {
+        "reference": 190.14834594726562,
+        "rec": 101.8493169148763
+      },
+      "300000": {
+        "reference": 147.9956957499186,
+        "rec": 59.56778208414713
+      },
+      "400000": {
+        "reference": 201.0435733795166,
+        "rec": 91.80801010131836
+      },
+      "500000": {
+        "reference": 298.3454895019531,
+        "rec": 175.9345245361328
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 10.930971762108982,
+        "rec_late_mean": 3.855911151026234
+      },
+      "train/val": {
+        "reference_late_mean": 193.03350804068825,
+        "rec_late_mean": 249.88173487692168
+      },
+      "train/rew": {
+        "reference_late_mean": 0.3610434869134968,
+        "rec_late_mean": 0.19686386231897454
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 13.770041639154607,
+        "rec_late_mean": 8.27857427886038
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.506927602218859,
+        "rec_late_mean": 0.3570696765726263
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.6868613217816208,
+        "rec_late_mean": 0.7997726111701041
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.0093871237653673,
+        "rec_late_mean": 1.2622476942611465
+      },
+      "saved_control_differences": {}
+    },
+    {
+      "reference": "CQ pos",
+      "task": "finger_spin",
+      "reference_final_mean": 607.8333333333334,
+      "reconstruction_final_mean": 602.7000122070312,
+      "final_change_pct": -0.8445277421939346,
+      "100000": {
+        "reference": 487.6000061035156,
+        "rec": 482.43332926432294
+      },
+      "200000": {
+        "reference": 558.8000081380209,
+        "rec": 555.433349609375
+      },
+      "300000": {
+        "reference": 588.933349609375,
+        "rec": 576.8666788736979
+      },
+      "400000": {
+        "reference": 613.1333414713541,
+        "rec": 588.6666666666666
+      },
+      "500000": {
+        "reference": 607.8333333333334,
+        "rec": 602.7000122070312
+      },
+      "train/action_entropy": {
+        "reference_late_mean": -1.7669278888991384,
+        "rec_late_mean": -1.766925123604861
+      },
+      "train/val": {
+        "reference_late_mean": 397.0876376990116,
+        "rec_late_mean": 391.36435352672225
+      },
+      "train/rew": {
+        "reference_late_mean": 1.0706136136343984,
+        "rec_late_mean": 1.057612531112902
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 1.751462060393709,
+        "rec_late_mean": 1.7107717882503162
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.10151597259171082,
+        "rec_late_mean": 0.11556568888552261
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.29423202980648383,
+        "rec_late_mean": 0.39152161325469165
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 0.6074827954624639,
+        "rec_late_mean": 0.728644573327267
+      },
+      "saved_control_differences": {}
+    },
+    {
+      "reference": "CQ pos",
+      "task": "hopper_hop",
+      "reference_final_mean": 120.13073460261027,
+      "reconstruction_final_mean": 63.8547077079614,
+      "final_change_pct": -46.84565284713249,
+      "100000": {
+        "reference": 1.380116420487563,
+        "rec": 0.41389469771335524
+      },
+      "200000": {
+        "reference": 19.515464633703232,
+        "rec": 5.56583172082901
+      },
+      "300000": {
+        "reference": 57.95675467327237,
+        "rec": 10.177161795048354
+      },
+      "400000": {
+        "reference": 82.78295635183652,
+        "rec": 39.953710113962494
+      },
+      "500000": {
+        "reference": 120.13073460261027,
+        "rec": 63.8547077079614
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 0.48890526637886506,
+        "rec_late_mean": 1.9715673828666862
+      },
+      "train/val": {
+        "reference_late_mean": 79.08376800717618,
+        "rec_late_mean": 41.72606453920404
+      },
+      "train/rew": {
+        "reference_late_mean": 0.08659146744305896,
+        "rec_late_mean": 0.03754502112948118
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 2.0921555667212512,
+        "rec_late_mean": 1.6258411732586948
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.052545038118062104,
+        "rec_late_mean": 0.02665830352645983
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.5205727309891671,
+        "rec_late_mean": 0.5306024781682274
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 0.6673751744357022,
+        "rec_late_mean": 0.6210386427966031
+      },
+      "saved_control_differences": {}
+    },
+    {
+      "reference": "CQ pos",
+      "task": "quadruped_run",
+      "reference_final_mean": 489.7327168782552,
+      "reconstruction_final_mean": 166.35947926839194,
+      "final_change_pct": -66.03055635555017,
+      "100000": {
+        "reference": 143.04706827799478,
+        "rec": 128.3623390197754
+      },
+      "200000": {
+        "reference": 166.74126180013022,
+        "rec": 83.36219024658203
+      },
+      "300000": {
+        "reference": 111.6761360168457,
+        "rec": 100.0302079518636
+      },
+      "400000": {
+        "reference": 151.2134895324707,
+        "rec": 40.78775278727213
+      },
+      "500000": {
+        "reference": 489.7327168782552,
+        "rec": 166.35947926839194
+      },
+      "train/action_entropy": {
+        "reference_late_mean": 5.983033923037124,
+        "rec_late_mean": -0.9140288403511724
+      },
+      "train/val": {
+        "reference_late_mean": 263.00633418921274,
+        "rec_late_mean": 313.4462476788145
+      },
+      "train/rew": {
+        "reference_late_mean": 0.3223973999195026,
+        "rec_late_mean": 0.19188504423381703
+      },
+      "train/loss/dyn": {
+        "reference_late_mean": 13.527045163241299,
+        "rec_late_mean": 8.225291266585842
+      },
+      "train/loss/rew": {
+        "reference_late_mean": 0.4745842006170389,
+        "rec_late_mean": 0.3336224230852994
+      },
+      "train/loss/value": {
+        "reference_late_mean": 0.8356275748122822,
+        "rec_late_mean": 1.0277503141851136
+      },
+      "train/loss/repval": {
+        "reference_late_mean": 1.3383386541496625,
+        "rec_late_mean": 1.503001288031087
+      },
+      "saved_control_differences": {}
+    }
+  ],
+  "source_precision": {
+    "runs": 63,
+    "scalar_records": 744716,
+    "max_tb_json_abs_difference_selected_scalars": 2.9778798649182647e-08,
+    "nonfinite_selected_metric_points": 0
+  }
+}

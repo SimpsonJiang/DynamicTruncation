@@ -57,8 +57,11 @@ class OnlinePhysicsDecoder(PhysicsDecoderBase):
         if not torch.isfinite(core).all():
             raise ValueError("Nonfinite physics label")
 
+    @torch.compiler.disable
     @torch.no_grad()
     def update_statistics(self, inputs, core, valid=None):
+        # Keep EMA buffer updates eager: Triton can generate invalid code for
+        # this fused reduction on the 7/15-dimensional physical targets.
         if not self.training:
             return
         x, y = inputs.detach().double(), self.codec.encode(core.detach())

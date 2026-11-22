@@ -9,7 +9,7 @@ import torch
 import tools
 from buffer import Buffer
 from dreamer import Dreamer
-from envs import make_envs
+from envs import make_envs, make_eval_envs
 from trainer import OnlineTrainer
 
 warnings.filterwarnings("ignore")
@@ -49,7 +49,10 @@ def main(config):
     replay_buffer = Buffer(config.buffer)
 
     print("Create envs.")
-    train_envs, eval_envs, obs_space, act_space = make_envs(config.env, physics=physics_enabled)
+    eval_at_last = bool(config.trainer.get("eval_at_last", False))
+    train_envs, eval_envs, obs_space, act_space = make_envs(
+        config.env, physics=physics_enabled, eval_at_last=eval_at_last
+    )
     if physics_enabled:
         from omegaconf import open_dict
 
@@ -75,6 +78,17 @@ def main(config):
         items_to_save["physics_schema"] = agent.physics_head.codec.schema
         items_to_save["physics_dtype"] = "float64"
     torch.save(items_to_save, logdir / "latest.pt")
+
+    if eval_at_last:
+        # Release collection workers before creating the final evaluation workers.
+        train_envs.close()
+        final_envs = make_eval_envs(config.env, episodes=10)
+        policy_trainer.eval_envs = final_envs
+        try:
+            policy_trainer.eval(agent, policy_trainer.steps, final=True)
+        finally:
+            final_envs.close()
+            policy_trainer.eval_envs = None
 
 
 if __name__ == "__main__":

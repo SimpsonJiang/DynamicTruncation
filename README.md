@@ -218,6 +218,8 @@ In `run.sh`, `uncer_metric` and `imag_hori` are forwarded to each worker as
 `enable_dny_trunc` and `val_ens_num` settings continue to control truncation and
 head count.
 
+For periodic versus end-of-training evaluation, see [evaluation timing](docs/evaluation.md).
+
 Ensemble uncertainty calculations and metric selection live in `truncation.py`.
 The entry point is `cal_ens_uncertainty(imag_value_dist, imag_value, metric, *, beta=0.1)`.
 Here `imag_value` contains all heads with shape `[K, B*T, H+1, 1]`, rather than

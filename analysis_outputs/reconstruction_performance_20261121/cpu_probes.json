@@ -1,0 +1,83 @@
+{
+  "device": "cpu",
+  "torch_threads": 1,
+  "affinity": [
+    122
+  ],
+  "nice": 10,
+  "candidate_insert": {
+    "64": {
+      "seconds": [
+        0.1122218631207943,
+        0.12168285436928272,
+        0.12018574588000774,
+        0.12113571213558316
+      ],
+      "median_seconds": 0.12066072900779545
+    },
+    "1024": {
+      "seconds": [
+        0.20522489491850138,
+        0.2053486849181354,
+        0.20422633225098252,
+        0.20025302888825536
+      ],
+      "median_seconds": 0.20472561358474195
+    }
+  },
+  "candidate_cached_scalar_config_1024": {
+    "seconds": [
+      0.18359724385663867,
+      0.18518621986731887,
+      0.18257094686850905,
+      0.181797930970788
+    ],
+    "median_seconds": 0.18308409536257386
+  },
+  "expire_omegaconf_1024": {
+    "seconds": [
+      0.016892926767468452,
+      0.01695212395861745,
+      0.01686831610277295,
+      0.01671607233583927
+    ],
+    "median_seconds": 0.016880621435120702
+  },
+  "expire_cached_scalar_1024": {
+    "seconds": [
+      0.00020250026136636734,
+      0.00018408382311463356,
+      0.00023535080254077911,
+      0.0002120709978044033
+    ],
+    "median_seconds": 0.00020728562958538532
+  },
+  "candidate_cprofile_top": "         93472 function calls in 0.256 seconds\n\n   Ordered by: cumulative time\n   List reduced from 106 to 15 due to restriction <15>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.006    0.006    0.256    0.256 /mnt/phx2/DynamicTruncation/analysis_outputs/reconstruction_performance_20261121/cpu_probes.py:54(insert)\n        1    0.104    0.104    0.250    0.250 /mnt/phx2/DynamicTruncation/reconstruction/controller.py:49(insert)\n     1224    0.001    0.000    0.055    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/dictconfig.py:341(__getattr__)\n     1224    0.002    0.000    0.054    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/dictconfig.py:438(_get_impl)\n        1    0.000    0.000    0.047    0.047 /mnt/phx2/DynamicTruncation/reconstruction/controller.py:44(expire)\n        1    0.002    0.002    0.047    0.047 /mnt/phx2/DynamicTruncation/reconstruction/controller.py:45(<listcomp>)\n        1    0.031    0.031    0.039    0.039 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/numpy/linalg/linalg.py:2383(norm)\n     1224    0.002    0.000    0.036    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/basecontainer.py:86(_resolve_with_default)\n     2113    0.022    0.000    0.022    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n        1    0.009    0.009    0.016    0.016 /mnt/phx2/DynamicTruncation/reconstruction/controller.py:52(<listcomp>)\n     1224    0.001    0.000    0.016    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/base.py:706(_maybe_resolve_interpolation)\n     1224    0.001    0.000    0.015    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/basecontainer.py:64(_get_child)\n     1224    0.002    0.000    0.014    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/_utils.py:541(get_value_kind)\n     2448    0.005    0.000    0.014    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/omegaconf/_utils.py:508(_is_missing_value)\n       64    0.000    0.000    0.012    0.000 /mnt/phx2/DynamicTruncation/.venv/lib/python3.11/site-packages/numpy/core/fromnumeric.py:3385(mean)\n\n\n",
+  "full_row_then_field": {
+    "seconds": [
+      0.07476851902902126,
+      0.0744304801337421,
+      0.07634617015719414,
+      0.07463343907147646,
+      0.07488999608904123,
+      0.07355262199416757,
+      0.07563678501173854,
+      0.0756115298718214
+    ],
+    "median_seconds": 0.07482925755903125
+  },
+  "field_then_index": {
+    "seconds": [
+      4.4193118810653687e-05,
+      2.8150156140327454e-05,
+      2.3336149752140045e-05,
+      2.0664185285568237e-05,
+      2.0752660930156708e-05,
+      2.2567808628082275e-05,
+      2.0304229110479355e-05,
+      2.0475126802921295e-05
+    ],
+    "median_seconds": 2.166023477911949e-05
+  },
+  "warning": "Synthetic current-source CPU measurements under shared host load, not end-to-end or CUDA speedups."
+}

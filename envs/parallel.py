@@ -33,6 +33,10 @@ class ParallelEnv:
     def env_num(self):
         return len(self.envs)
 
+    def close(self):
+        for env in self.envs:
+            env.close()
+
     def lift_dim(self, td):
         for key in td.keys(include_nested=True, leaves_only=True):
             if td[key].ndim == 1:

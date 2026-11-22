@@ -64,6 +64,11 @@ Decoder 为两层 256 单元 SiLU MLP，Adam lr=1e-3，loss scale=1，梯度范�
 参数、输入提升后的计算、标签、损失、EMA统计和 Adam 一、二阶矩均为 float64；
 世界模型继续使用原来的 AMP。EMA decay=.99，尺度下限1e-3，只从训练 minibatch 更新。
 周期 hinge 使用 sin/cos，四元数使用符号不变的方向损失。推理不更新统计量。
+
+`update_statistics()` 显式禁止 `torch.compile`，使用 eager 更新归一化统计量；
+这是对 finger/hopper 目标统计融合 kernel 的 Triton 编译错误的局部规避。
+decoder 的前向和 loss 仍可编译，`grad_to_wm=true` 时梯度继续回到 RSSM/encoder。
+统计公式、float64 精度、有效行掩码和每个有效 batch 一次 EMA 更新的顺序保持不变。
 初始化使用隔离 RNG；候选池使用独立 NumPy Generator。
 
 `latest.pt` 包含 decoder 参数、EMA统计、schema 摘要及独立 optimizer 状态；

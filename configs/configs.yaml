@@ -29,6 +29,7 @@ trainer:
   steps: ${env.steps}
   pretrain: 0
   eval_every: 1e4
+  eval_at_last: false
   eval_episode_num: ${env.eval_episode_num}
   batch_size: ${batch_size}
   batch_length: ${batch_length}

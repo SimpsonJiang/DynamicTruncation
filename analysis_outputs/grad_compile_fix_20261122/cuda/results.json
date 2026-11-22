@@ -1,0 +1,176 @@
+[
+  {
+    "task": "finger_spin",
+    "decoder": {
+      "batch": 1024,
+      "features": 2560,
+      "hidden": 256,
+      "encoded_dim": 7,
+      "updates": [
+        {
+          "update": 1,
+          "loss": 0.8869754826925426,
+          "input_gradient_l1": 1.5184952020645142
+        },
+        {
+          "update": 2,
+          "loss": 0.8765333592521436,
+          "input_gradient_l1": 1.6019731760025024
+        },
+        {
+          "update": 3,
+          "loss": 0.873559907236257,
+          "input_gradient_l1": 1.7540500164031982
+        }
+      ]
+    },
+    "joint": {
+      "batch": 2,
+      "length": 4,
+      "imagination": 3,
+      "critic": "categorical_quantile",
+      "amp_initial_scale": 1.0,
+      "other_loss_weights": 0,
+      "loss": [
+        0.9608902149209795,
+        1.0118003425012583,
+        0.9771509372334034
+      ],
+      "gradients": [
+        {
+          "rssm": 1043.4142001084983,
+          "encoder": 48.59018015861511,
+          "physics": 8.08061436957986
+        },
+        {
+          "rssm": 1034.0786569193006,
+          "encoder": 1.6705193370580673,
+          "physics": 19.682103788281662
+        },
+        {
+          "rssm": 987.7602724507451,
+          "encoder": 1.5125156976282597,
+          "physics": 17.695610735283246
+        }
+      ],
+      "branch_root_on_last_update": true
+    },
+    "seconds": 261.43077948503196
+  },
+  {
+    "task": "hopper_hop",
+    "decoder": {
+      "batch": 1024,
+      "features": 2560,
+      "hidden": 256,
+      "encoded_dim": 15,
+      "updates": [
+        {
+          "update": 1,
+          "loss": 0.9451310442935834,
+          "input_gradient_l1": 1.0971803665161133
+        },
+        {
+          "update": 2,
+          "loss": 0.9526662507353789,
+          "input_gradient_l1": 1.1203951835632324
+        },
+        {
+          "update": 3,
+          "loss": 0.9545740916935801,
+          "input_gradient_l1": 1.1671998500823975
+        }
+      ]
+    },
+    "joint": {
+      "batch": 2,
+      "length": 4,
+      "imagination": 3,
+      "critic": "categorical_quantile",
+      "amp_initial_scale": 1.0,
+      "other_loss_weights": 0,
+      "loss": [
+        0.9857253122963664,
+        0.9820242069666483,
+        0.9680818015623275
+      ],
+      "gradients": [
+        {
+          "rssm": 680.3968570902944,
+          "encoder": 0.5797976152971387,
+          "physics": 6.36142992903301
+        },
+        {
+          "rssm": 518.8755041379482,
+          "encoder": 0.3326097228564322,
+          "physics": 6.788615109692357
+        },
+        {
+          "rssm": 255.31708198599517,
+          "encoder": 0.38904489018023014,
+          "physics": 5.37422510822204
+        }
+      ],
+      "branch_root_on_last_update": true
+    },
+    "seconds": 64.30437222821638
+  },
+  {
+    "task": "quadruped_run",
+    "decoder": {
+      "batch": 1024,
+      "features": 2560,
+      "hidden": 256,
+      "encoded_dim": 57,
+      "updates": [
+        {
+          "update": 1,
+          "loss": 0.9380868073020325,
+          "input_gradient_l1": 2.6413421630859375
+        },
+        {
+          "update": 2,
+          "loss": 0.9557524310331931,
+          "input_gradient_l1": 2.6778388023376465
+        },
+        {
+          "update": 3,
+          "loss": 0.9648326232012985,
+          "input_gradient_l1": 2.7478036880493164
+        }
+      ]
+    },
+    "joint": {
+      "batch": 2,
+      "length": 4,
+      "imagination": 3,
+      "critic": "categorical_quantile",
+      "amp_initial_scale": 1.0,
+      "other_loss_weights": 0,
+      "loss": [
+        0.985894829344316,
+        0.9786923479446277,
+        0.9636908442784796
+      ],
+      "gradients": [
+        {
+          "rssm": 273.30828675301746,
+          "encoder": 0.30598219810053706,
+          "physics": 4.030865428747756
+        },
+        {
+          "rssm": 417.1529525509104,
+          "encoder": 0.3795007523149252,
+          "physics": 6.623424236230373
+        },
+        {
+          "rssm": 168.5312454458326,
+          "encoder": 0.27185580786317587,
+          "physics": 7.842368036858798
+        }
+      ],
+      "branch_root_on_last_update": true
+    },
+    "seconds": 77.02113539585844
+  }
+]
