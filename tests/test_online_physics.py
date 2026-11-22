@@ -441,6 +441,12 @@ class SafetyAndReplayTest(CPUContractTest):
             self.assertTrue(torch.isfinite(allowed["_candidates"]["score"]).any())
             _, rejected = agent._cal_grad(data, initial, truncation_active=True, collect_candidates=True)
             self.assertFalse(torch.isfinite(rejected["_candidates"]["score"]).any())
+            agent.dynamic_trunc_bypass_prob = 1.0
+            _, bypassed = agent._cal_grad(ordinary, initial, truncation_active=True, collect_candidates=True)
+            self.assertFalse(torch.isfinite(bypassed["_candidates"]["score"]).any())
+            self.assertEqual(bypassed["dynamic_trunc/bypass_rate"].item(), 1)
+            self.assertEqual(bypassed["dynamic_trunc/effective_horizon_before_bypass"].item(), 1)
+            self.assertEqual(bypassed["dynamic_trunc/effective_horizon"].item(), 3)
 
     def test_guard_uses_first_reset_without_extra_rng_draw(self):
         import numpy as np

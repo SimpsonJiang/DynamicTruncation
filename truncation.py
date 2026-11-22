@@ -268,6 +268,17 @@ def build_truncation_mask(uncertainty, threshold, min_horizon=8):
 
 
 @torch.no_grad()
+def apply_trajectory_bypass(mask, probability):
+    """Keep the full horizon for sampled trajectories and report their fraction."""
+    if probability == 0.0:
+        return mask, mask.new_zeros((), dtype=torch.float32)
+    if probability == 1.0:
+        return torch.ones_like(mask), mask.new_ones((), dtype=torch.float32)
+    bypass = torch.rand((mask.shape[0], 1, 1), device=mask.device, dtype=torch.float32) < probability
+    return mask | bypass, bypass.float().mean()
+
+
+@torch.no_grad()
 def normalized_mask(mask):
     """Preserve mean loss scale, returning zeros when all positions are masked."""
     mask = mask.float()

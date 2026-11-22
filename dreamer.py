@@ -21,6 +21,7 @@ from truncation import (
     ThresholdEMA,
     advantage_drop_fractions,
     advantage_truncation_score,
+    apply_trajectory_bypass,
     build_truncation_mask,
     cal_ens_uncertainty,
     mask_to_last,
@@ -101,6 +102,10 @@ class Dreamer(nn.Module):
         self.dynamic_trunc_quantile = float(trunc.get("quantile", 0.95))
         self.dynamic_trunc_threshold_scale = float(trunc.get("threshold_scale", 1.0))
         self.dynamic_trunc_min_horizon = trunc.get("min_horizon", 8)
+        bypass_prob = trunc.get("bypass_prob", 0.0)
+        if isinstance(bypass_prob, bool) or not isinstance(bypass_prob, (int, float)) or not 0 <= bypass_prob <= 1:
+            raise ValueError("dynamic_trunc.bypass_prob must be a finite probability in [0, 1]")
+        self.dynamic_trunc_bypass_prob = float(bypass_prob)
         if not 0.0 <= self.dynamic_trunc_quantile <= 1.0:
             raise ValueError("dynamic_trunc.quantile must be in [0, 1]")
         if not math.isfinite(self.dynamic_trunc_threshold_scale) or self.dynamic_trunc_threshold_scale <= 0:
@@ -778,19 +783,29 @@ class Dreamer(nn.Module):
             raw_threshold = raw_threshold * self.dynamic_trunc_threshold_scale
             threshold = self.trunc_kappa(raw_threshold)
             if truncation_active:
-                trunc_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
+                prefix_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
+                trunc_mask, bypass_rate = apply_trajectory_bypass(prefix_mask, self.dynamic_trunc_bypass_prob)
                 loss_mask = normalized_mask(trunc_mask)
                 last = mask_to_last(trunc_mask)
                 keep_rate = trunc_mask.float().mean()
                 effective_horizon = trunc_mask.float().sum(dim=1).mean()
+                horizon_before_bypass = (
+                    effective_horizon
+                    if self.dynamic_trunc_bypass_prob == 0.0
+                    else prefix_mask.float().sum(dim=1).mean()
+                )
             else:
                 keep_rate = imag_uncertainty.new_tensor(1.0)
                 effective_horizon = imag_uncertainty.new_tensor(float(self.imag_horizon))
+                horizon_before_bypass = effective_horizon
+                bypass_rate = imag_uncertainty.new_zeros(())
             metrics["dynamic_trunc/active"] = imag_uncertainty.new_tensor(float(truncation_active))
             metrics["dynamic_trunc/threshold_raw"] = raw_threshold
             metrics["dynamic_trunc/threshold"] = threshold
             metrics["dynamic_trunc/keep_rate"] = keep_rate
             metrics["dynamic_trunc/effective_horizon"] = effective_horizon
+            metrics["dynamic_trunc/effective_horizon_before_bypass"] = horizon_before_bypass
+            metrics["dynamic_trunc/bypass_rate"] = bypass_rate
             if self.adv_scale is not None:
                 actual_mask = trunc_mask if truncation_active else torch.ones_like(trunc_score, dtype=torch.bool)
                 raw_mask = (

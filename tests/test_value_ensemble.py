@@ -68,6 +68,7 @@ class ValueEnsembleTest(unittest.TestCase):
         distance_space="raw",
         warmup_steps=0,
         advantage=None,
+        bypass_prob=0.0,
     ):
         config = OmegaConf.create(self.config)
         config.value_ensemble_size = size
@@ -79,6 +80,7 @@ class ValueEnsembleTest(unittest.TestCase):
         config.dynamic_trunc.enabled = trunc_enabled
         config.dynamic_trunc.min_horizon = min_horizon
         config.dynamic_trunc.warmup_steps = warmup_steps
+        config.dynamic_trunc.bypass_prob = bypass_prob
         if advantage is not None:
             config.dynamic_trunc.advantage = advantage
         with contextlib.redirect_stdout(io.StringIO()):
@@ -126,6 +128,7 @@ class ValueEnsembleTest(unittest.TestCase):
         self.assertEqual(self.config["beta"], 0.1)
         self.assertTrue(self.config["dynamic_trunc"]["enabled"])
         self.assertEqual(self.config["dynamic_trunc"]["warmup_steps"], 50_000)
+        self.assertEqual(self.config["dynamic_trunc"]["bypass_prob"], 0.0)
         self.assertEqual(len(agent.value), 5)
         reference = MLPHead(OmegaConf.create(self.config["critic"]), agent.rssm.feat_size)
         shapes = {name: param.shape for name, param in reference.named_parameters()}
@@ -159,6 +162,9 @@ class ValueEnsembleTest(unittest.TestCase):
                 self.make_agent(size=1, trunc_enabled=True, metric=metric)
 
     def test_invalid_uncertainty_configuration(self):
+        for prob in (-0.1, 1.1, float("nan"), float("inf"), True, None, "0.5"):
+            with self.subTest(prob=prob), self.assertRaisesRegex(ValueError, "bypass_prob"):
+                self.make_agent(bypass_prob=prob)
         for warmup in (-1, 1.5, True, "1000000", None):
             with self.subTest(warmup=warmup), self.assertRaisesRegex(ValueError, "warmup_steps"):
                 self.make_agent(warmup_steps=warmup)
@@ -703,7 +709,9 @@ class ValueEnsembleTest(unittest.TestCase):
                 self.assert_frozen_sharing(agent)
 
     def test_warmup_preserves_full_horizon_losses_and_gradients(self):
-        agent = self.make_agent(trunc_enabled=True, min_horizon=1, warmup_steps=1_000_000, outscale=0.1)
+        agent = self.make_agent(
+            trunc_enabled=True, min_horizon=1, warmup_steps=1_000_000, outscale=0.1, bypass_prob=0.5
+        )
         baseline = self.make_agent(trunc_enabled=False, outscale=0.1)
         baseline.load_state_dict({k: v for k, v in agent.state_dict().items() if not k.startswith("trunc_kappa.")})
         data, initial = self.make_batch(agent)
@@ -711,8 +719,10 @@ class ValueEnsembleTest(unittest.TestCase):
         rng = torch.get_rng_state()
         with mock.patch("dreamer.cal_ens_uncertainty", return_value=scores):
             _, metrics = agent._cal_grad(data, initial)
+            warmup_rng = torch.get_rng_state()
             torch.set_rng_state(rng)
             _, reference = baseline._cal_grad(data, initial)
+        self.assertTrue(torch.equal(warmup_rng, torch.get_rng_state()))
         for name, value in reference.items():
             torch.testing.assert_close(metrics[name], value, rtol=0, atol=0)
         for name, param in agent._named_params.items():
@@ -724,6 +734,8 @@ class ValueEnsembleTest(unittest.TestCase):
         self.assertEqual(metrics["dynamic_trunc/active"].item(), 0)
         self.assertEqual(metrics["dynamic_trunc/keep_rate"].item(), 1)
         self.assertEqual(metrics["dynamic_trunc/effective_horizon"].item(), 3)
+        self.assertEqual(metrics["dynamic_trunc/effective_horizon_before_bypass"].item(), 3)
+        self.assertEqual(metrics["dynamic_trunc/bypass_rate"].item(), 0)
         self.assertTrue(agent.trunc_kappa.initialized)
         self.assertEqual(agent.trunc_kappa.value.item(), 1)
 
@@ -746,12 +758,16 @@ class ValueEnsembleTest(unittest.TestCase):
                 torch.testing.assert_close(metrics["dynamic_trunc/keep_rate"], torch.tensor(1 / 3 if active else 1.0))
 
     def test_disabled_truncation_stays_disabled_after_warmup(self):
-        agent = self.make_agent(trunc_enabled=False, warmup_steps=1_000_000)
+        agent = self.make_agent(trunc_enabled=False, warmup_steps=1_000_000, bypass_prob=0.5)
         data, initial = self.make_batch(agent)
         replay = mock.Mock()
         replay.sample.return_value = data, "indices", initial
-        with mock.patch.object(agent, "_cal_grad", wraps=agent._cal_grad) as cal_grad:
+        with (
+            mock.patch.object(agent, "_cal_grad", wraps=agent._cal_grad) as cal_grad,
+            mock.patch("dreamer.apply_trajectory_bypass") as bypass,
+        ):
             metrics = agent.update(replay, env_step=2_000_000)
+        bypass.assert_not_called()
         self.assertFalse(cal_grad.call_args.kwargs["truncation_active"])
         self.assertFalse(any(key.startswith("dynamic_trunc/") for key in metrics))
 

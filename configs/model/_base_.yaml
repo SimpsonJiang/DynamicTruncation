@@ -44,6 +44,7 @@ dynamic_trunc:
   threshold_scale: 1.0
   threshold_ema: 0.999
   min_horizon: 8
+  bypass_prob: 0.0 # chance to keep an entire imagination trajectory when truncation is active
   advantage:
     mode: "off" # off / positive_only / signed
     max_factor: 2.0 # >= 1; beta = ln(max_factor)

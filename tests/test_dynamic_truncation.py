@@ -9,6 +9,7 @@ from truncation import (
     ThresholdEMA,
     advantage_drop_fractions,
     advantage_truncation_score,
+    apply_trajectory_bypass,
     build_truncation_mask,
     mask_to_last,
     normalized_mask,
@@ -162,6 +163,33 @@ class DynamicTruncationTest(unittest.TestCase):
         scores = torch.tensor([[0.0, torch.nan, 0.0], [0.0, torch.inf, 0.0], [0.0, -torch.inf, 0.0]])
         mask = build_truncation_mask(scores.unsqueeze(-1), torch.tensor(1.0), min_horizon=0)
         self.assertTrue(torch.equal(mask[..., 0], torch.tensor([[1, 0, 0]] * 3).bool()))
+
+    def test_bypass_endpoints_do_not_advance_rng(self):
+        prefix = torch.tensor([[[True], [False]], [[True], [True]]])
+        rng = torch.get_rng_state()
+        for probability, expected in ((0.0, prefix), (1.0, torch.ones_like(prefix))):
+            mask, rate = apply_trajectory_bypass(prefix, probability)
+            self.assertTrue(torch.equal(mask, expected))
+            self.assertEqual(rate.item(), probability)
+            self.assertTrue(torch.equal(torch.get_rng_state(), rng))
+
+    def test_bypass_preserves_suffix_rewards_only_for_selected_trajectories(self):
+        prefix = torch.zeros(4, 3, 1, dtype=torch.bool)
+        prefix[:, 0] = True
+        prefix[-1] = True  # Already full length, still counted if sampled.
+        torch.manual_seed(0)
+        selected = torch.rand(4) < 0.5
+        self.assertTrue(selected[0] and not selected[1] and selected[-1])
+        torch.manual_seed(0)
+        mask, rate = apply_trajectory_bypass(prefix, 0.5)
+        self.assertTrue(torch.equal(mask, prefix | selected[:, None, None]))
+        self.assertEqual(rate.item(), selected.float().mean().item())
+
+        reward = torch.zeros(4, 4, 1)
+        reward[:, -1] = 1.0
+        zero = torch.zeros_like(reward)
+        ret = Dreamer._lambda_return(None, mask_to_last(mask), zero, reward, zero, zero, 1.0, 1.0)
+        torch.testing.assert_close(ret[:, 0, 0], selected.float())
 
     def test_mask_normalization_including_empty_masks(self):
         mask = torch.tensor([[[True], [False]], [[True], [True]]])
