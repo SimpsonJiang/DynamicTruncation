@@ -272,7 +272,11 @@ class ReconstructionController:
                     ordinary += 1
         thresholds = None
         if self.guard.thresholds is not None and not self.sent_thresholds:
-            thresholds = dict(signature=self.guard.profile["signature"], values=self.guard.thresholds)
+            thresholds = dict(
+                signature=self.guard.profile["signature"],
+                values=self.guard.thresholds,
+                joint_bounds=self.guard.joint_bounds.tolist(),
+            )
             self.sent_thresholds = True
         phase = self.guard.phase
         trans, next_done, reports, contexts = self.envs.reconstruction_step(actions, done, requests, phase, thresholds)
@@ -302,6 +306,10 @@ class ReconstructionController:
                 )
                 if slot in self.budget.active:
                     self._finish_branch(slot, fallback="rejected")
+                elif not done[slot] and not report["branch"]:
+                    # The failed action produced no observation. End replay at its source
+                    # before recording the new reset row, preserving the source bootstrap.
+                    self.replay.truncate_last_transition(slot)
             root = report["root"] and not report["failure"]
             is_recon = report["branch"] and not report["failure"]
             roots.append(root)

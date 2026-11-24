@@ -135,3 +135,4 @@ run.sh
 run_uv.sh
 uv_run.sh
 figures/
+tests/

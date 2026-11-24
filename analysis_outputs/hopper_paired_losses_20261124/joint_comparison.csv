@@ -1,0 +1,13 @@
+scope,subset,n,pairs,rec_reward_spearman,rec_lower_reward_lower,rec_lower_reward_higher,rec_higher_reward_lower,rec_higher_reward_higher
+all,all,70,456,0.5907969556469249,357,40,37,22
+all,zero,70,456,-0.3631353337415799,43,328,23,62
+all,positive_small,70,456,0.7546321406701076,416,21,16,3
+all,high,70,456,0.49978129647449915,321,104,15,16
+exclude_all_producers,all,63,340,0.5587557603686637,260,33,30,17
+exclude_all_producers,zero,63,340,-0.30726766513056836,32,244,14,50
+exclude_all_producers,positive_small,63,340,0.7624807987711214,309,15,14,2
+exclude_all_producers,high,63,340,0.5157930107526882,236,84,5,15
+explicit_recoff,all,12,21,0.6433566433566434,21,0,0,0
+explicit_recoff,zero,12,21,-0.7272727272727274,3,18,0,0
+explicit_recoff,positive_small,12,21,0.7202797202797203,21,0,0,0
+explicit_recoff,high,12,21,0.4895104895104896,19,0,2,0

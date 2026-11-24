@@ -1,0 +1,13 @@
+policy,reward_model,steps,n,actual,predicted,mae
+off,off,all,5000,0.00013443653,3.8197463e-06,0.00013594162
+off,off,zero,4992,0.0,2.4622802e-06,2.4623541e-06
+off,off,positive_0.1,2,0.22120778,1.2291226e-05,0.22119549
+off,positive_only,all,5000,0.00013443653,5.184198e-06,0.00013858451
+off,positive_only,zero,4992,0.0,4.673563e-06,4.673563e-06
+off,positive_only,positive_0.1,2,0.22120778,2.2564734e-08,0.22120777
+positive_only,off,all,5000,0.27726108,1.8845694e-06,0.27726126
+positive_only,off,zero,3632,0.0,9.0121205e-07,9.013104e-07
+positive_only,off,positive_0.1,1366,1.0148618,1.1274777e-09,1.0148618
+positive_only,positive_only,all,5000,0.27726108,0.2790317,0.016256202
+positive_only,positive_only,zero,3632,0.0,0.0037418948,0.0037418948
+positive_only,positive_only,positive_0.1,1366,1.0148618,1.0113949,0.0495502

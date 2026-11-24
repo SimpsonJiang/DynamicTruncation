@@ -18,6 +18,7 @@ class Buffer:
         self.transactional = False
         self.generation = 0
         self.pending = {}
+        self._last_frame_indices = None
         self._buffer = ReplayBuffer(
             storage=LazyTensorStorage(max_size=config.max_size, device=self.storage_device, ndim=2),
             sampler=SliceSampler(
@@ -52,11 +53,17 @@ class Buffer:
             staged[slot] = data[slot].clone()
             data["_ready"][slot] = False
         indices = self._buffer.extend(data.unsqueeze(1))
+        self._last_frame_indices = indices
         for slot, row in staged.items():
             location = indices[slot].cpu().tolist()
             self.pending[slot].append((tuple(location), self.generation, row.to(self.storage_device)))
         self.generation += 1
         return indices
+
+    def truncate_last_transition(self, slot):
+        """Mark the last collected ordinary state as a nonterminal boundary before an error reset."""
+        index = tuple(self._last_frame_indices[slot].tolist())
+        self._buffer.storage[index]["is_last"].fill_(True)
 
     def reserve(self, slot):
         if slot in self.pending:

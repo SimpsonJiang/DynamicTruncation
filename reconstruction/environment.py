@@ -158,7 +158,11 @@ class OnlinePhysicsEnv(gym.Wrapper):
             self.guard = GeometryMonitor(self.physics, f"{self.task_name}:{self.repeat}:{self.base._env._n_sub_steps}")
             self.guard.install_hook()
             self._guard_profile = dict(
-                signature=self.guard.signature, pairs=self.guard.pairs, floors=self.guard.floors.tolist()
+                signature=self.guard.signature,
+                pairs=self.guard.pairs,
+                floors=self.guard.floors.tolist(),
+                joint_ids=self.guard.joint_ids.tolist(),
+                joint_ranges=self.guard.joint_bounds.tolist(),
             )
         except UnsafeState as exc:
             self.guard = None
@@ -226,6 +230,7 @@ class OnlinePhysicsEnv(gym.Wrapper):
         core = np.asarray(candidate["core"])
         if core.dtype != np.float64 or core.shape != (m.nq + m.nv + m.na,) or not np.isfinite(core).all():
             raise UnsafeState("invalid_core")
+        self.guard.check_joint_limits(core)
         try:
             timeline = PhysicsContext.from_vector(vector)
         except ValueError as exc:
@@ -275,7 +280,7 @@ class OnlinePhysicsEnv(gym.Wrapper):
         restoring = reset and request is not None
         branch_step = 0 if restoring else self.branch_steps + 1 if self.in_branch else None
         if thresholds is not None and self.guard is not None:
-            self.guard.install_thresholds(thresholds["signature"], thresholds["values"])
+            self.guard.install_thresholds(thresholds["signature"], thresholds["values"], thresholds.get("joint_bounds"))
         context = None
         try:
             if reset and request is not None:
@@ -310,6 +315,10 @@ class OnlinePhysicsEnv(gym.Wrapper):
                     if self.branch_left <= 0:
                         done, obs["is_last"] = True, True
                 if self.guard is not None:
+                    if branch or phase == "validate":
+                        self.guard.check_joint_limits(self.physics.data.qpos, validating=not branch)
+                    elif phase == "calibrate":
+                        report["joint_positions"] = self.physics.data.qpos[self.guard.joint_addresses]
                     report.update(
                         violation=self.guard.violation, samples=self.guard.samples, max_depth=self.guard.max_depth
                     )

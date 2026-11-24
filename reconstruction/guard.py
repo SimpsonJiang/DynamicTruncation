@@ -25,6 +25,11 @@ class GeometryMonitor:
         self.model = physics.model.ptr
         self.scratch = mujoco.MjData(self.model)
         m = self.model
+        self.joint_ids = np.flatnonzero(m.jnt_limited)
+        if not np.isin(m.jnt_type[self.joint_ids], [mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE]).all():
+            raise UnsafeState("unsupported_limited_joint_type")
+        self.joint_addresses = m.jnt_qposadr[self.joint_ids]
+        self.joint_bounds = m.jnt_range[self.joint_ids].copy()
         self.model_hash = hashlib.sha256(physics.model.to_bytes()).hexdigest()
         self.signature = hashlib.sha256(
             physics.model.to_bytes() + mujoco.__version__.encode() + task.encode() + str(physics.legacy_step).encode()
@@ -183,9 +188,40 @@ class GeometryMonitor:
                 if p.legacy_step:
                     mujoco.mj_step1(m, d)
 
-    def install_thresholds(self, signature, thresholds):
+    def check_joint_limits(self, qpos, *, validating=False):
+        positions = qpos[self.joint_addresses]
+        lower, upper = self.joint_bounds.T
+        outside = np.flatnonzero((positions < lower) | (positions > upper))
+        if outside.size:
+            if validating:
+                self.violation = True
+                return
+            i = outside[0]
+            joint_id = int(self.joint_ids[i])
+            raise UnsafeState(
+                "joint_limit",
+                joint_id=joint_id,
+                joint_name=mujoco.mj_id2name(self.model, mujoco.mjtObj.mjOBJ_JOINT, joint_id),
+                position=float(positions[i]),
+                lower=float(lower[i]),
+                upper=float(upper[i]),
+            )
+
+    def install_thresholds(self, signature, thresholds, joint_bounds=None):
         if signature != self.signature or len(thresholds) != len(self.pairs):
             raise UnsafeState("guard_profile_mismatch")
+        nominal = self.model.jnt_range[self.joint_ids]
+        bounds = nominal if joint_bounds is None else np.asarray(joint_bounds, dtype=np.float64)
+        if bounds.size == 0:
+            bounds = bounds.reshape(0, 2)
+        if (
+            bounds.shape != nominal.shape
+            or not np.isfinite(bounds).all()
+            or np.any(bounds[:, 0] > nominal[:, 0])
+            or np.any(bounds[:, 1] < nominal[:, 1])
+        ):
+            raise UnsafeState("guard_profile_mismatch")
+        self.joint_bounds = bounds.copy()
         self.thresholds = np.asarray(thresholds, dtype=np.float64)
 
 
@@ -201,6 +237,7 @@ class GuardCalibration:
         self.calibration_count = self.validation_count = self.rejected = 0
         self.positive = defaultdict(list)
         self.thresholds = None
+        self.joint_bounds = np.array(profile.get("joint_ranges", []), dtype=np.float64).reshape(-1, 2)
         self.failure = profile.get("failure")
 
     @property
@@ -224,6 +261,12 @@ class GuardCalibration:
             self.failure = report["failure"]
             return
         if phase == "calibrate":
+            if self.joint_bounds.size:
+                # MuJoCo soft limits can overshoot normally. Admit the nominal range
+                # plus the extrema actually observed at ordinary policy-step endpoints.
+                positions = report["joint_positions"]
+                self.joint_bounds[:, 0] = np.minimum(self.joint_bounds[:, 0], positions)
+                self.joint_bounds[:, 1] = np.maximum(self.joint_bounds[:, 1], positions)
             for row in report["samples"]:
                 for i, value in enumerate(row):
                     if value > 0:
@@ -249,6 +292,7 @@ class GuardCalibration:
         return dict(
             profile=self.profile,
             thresholds=self.thresholds,
+            joint_bounds=self.joint_bounds.tolist(),
             failure=self.failure,
             calibration_env_steps=self.calibration_count,
             validation_env_steps=self.validation_count,
