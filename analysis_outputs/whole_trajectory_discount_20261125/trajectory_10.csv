@@ -1,5 +1,0 @@
-run,rule,trajectories,triggered,longer,base_length,new_length
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s1_1122,tail_hit_steps,3136,549,32.0,13.693239795918368,13.725127551020408
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s1_1122,whole_if_tail_hit,3136,549,135.0,13.693239795918368,13.923788265306122
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s1_1122,all_hit_steps,3136,816,118.0,13.693239795918368,13.881058673469388
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s1_1122,whole_if_any_hit,3136,816,303.0,13.693239795918368,14.279336734693878

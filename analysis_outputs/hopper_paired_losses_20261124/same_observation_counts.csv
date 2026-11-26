@@ -1,9 +1,0 @@
-scope,subset,n,rec_lower,rec_tied,reward_lower,reward_tied,both_lower
-all,all,16000,11593,0,1635,12980,1586
-all,zero,13567,9234,0,135,12980,106
-all,positive_small,929,904,0,757,0,741
-all,high,1504,1455,0,743,0,739
-exclude_all_producers,all,16000,11601,0,1653,12948,1610
-exclude_all_producers,zero,13567,9258,0,178,12948,157
-exclude_all_producers,positive_small,929,893,0,774,0,754
-exclude_all_producers,high,1504,1450,0,701,0,699

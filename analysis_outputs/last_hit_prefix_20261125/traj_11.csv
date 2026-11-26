@@ -1,3 +1,0 @@
-run,scope,trajectories,trigger,multi,discounted_positions,longer,added,whole_added
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,any,3136,859,779,9569,50.0,301.0,924.0
-logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,tail,3136,614,532,8461,49.0,294.0,392.0
