@@ -137,3 +137,5 @@ uv_run.sh
 figures/
 tests/
 analysis_outputs/
+physics_probe/
+ens_toy_example/
