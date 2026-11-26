@@ -1,0 +1,15 @@
+run,eval,scope,depth,tp,lost_tp,rescued_tp,added,added_target,added_nontarget
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,8,238,10.0,10.0,40.0,10.0,30.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,9,228,7.0,7.0,40.0,9.0,31.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,10,237,6.0,6.0,42.0,9.0,33.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,11,239,4.0,4.0,45.0,7.0,38.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,12,226,3.0,3.0,44.0,6.0,38.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,13,240,8.0,8.0,46.0,9.0,37.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,any,14,231,11.0,11.0,44.0,13.0,31.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,8,238,10.0,10.0,39.0,10.0,29.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,9,228,7.0,7.0,39.0,9.0,30.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,10,237,6.0,6.0,41.0,9.0,32.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,11,239,4.0,4.0,44.0,7.0,37.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,12,226,3.0,3.0,43.0,6.0,37.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,13,240,8.0,8.0,45.0,9.0,36.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,tail,14,231,11.0,11.0,43.0,13.0,30.0

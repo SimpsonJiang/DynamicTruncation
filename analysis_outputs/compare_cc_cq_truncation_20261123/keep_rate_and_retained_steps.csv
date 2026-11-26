@@ -1,0 +1,29 @@
+task,method,label,keep_rate_pct,mean_retained_steps
+finger_spin,dreamerv3_ens5_H15,baseline,100.0,15.0
+finger_spin,VE_wasser_H15,C-C ensemble,85.37176404849139,12.805763974834983
+finger_spin,CQ_wasser_symlog_advoff_f64_H15,C-Q ensemble,87.14749659642136,13.072123813943895
+finger_spin,CQ_wasser_symlog_advpositive_only_f64_H15,C-Q ensemble (preserve high adv),95.97721003463165,14.396581064356438
+finger_spin,CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CC eps0.05 adv-off H15,94.15236156765776,14.122853496287128
+finger_spin,CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CC eps0.05 adv pos H15,97.56869744546343,14.635303862417492
+finger_spin,CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CQ eps0.05 adv-off H15,87.18125172967564,13.077187113242573
+finger_spin,CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CQ eps0.05 adv pos H15,95.23008182497308,14.284511654290428
+hopper_hop,dreamerv3_ens5_H15,baseline,100.0,15.0
+hopper_hop,VE_wasser_H15,C-C ensemble,91.48536790715586,13.722804507013201
+hopper_hop,CQ_wasser_symlog_advoff_f64_H15,C-Q ensemble,86.60010575461308,12.990015212458745
+hopper_hop,CQ_wasser_symlog_advpositive_only_f64_H15,C-Q ensemble (preserve high adv),87.78345451103185,13.1675175330033
+hopper_hop,CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CC eps0.05 adv-off H15,94.45343049052525,14.16801387169967
+hopper_hop,CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CC eps0.05 adv pos H15,95.12509939694168,14.26876418110561
+hopper_hop,CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CQ eps0.05 adv-off H15,85.91784388318706,12.887675974628714
+hopper_hop,CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CQ eps0.05 adv pos H15,88.86143336988518,13.329214366749175
+quadruped_run,dreamerv3_ens5_H15,baseline,100.0,15.0
+quadruped_run,VE_wasser_H15,C-C ensemble,90.57919477472211,13.586878609735974
+quadruped_run,CQ_wasser_symlog_advoff_f64_H15,C-Q ensemble,91.36452753551721,13.704678475660065
+quadruped_run,CQ_wasser_symlog_advpositive_only_f64_H15,C-Q ensemble (preserve high adv),89.42594852777991,13.413891682136963
+quadruped_run,CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CC eps0.05 adv-off H15,93.25594361072326,13.988390831270626
+quadruped_run,CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CC eps0.05 adv pos H15,96.04867584634536,14.407300691006602
+quadruped_run,CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15,CQ eps0.05 adv-off H15,81.67517915023829,12.251276299504951
+quadruped_run,CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15,CQ eps0.05 adv pos H15,86.42211082351484,12.963316058168317
+walker_walk,dreamerv3_ens5_H15,baseline,100.0,15.0
+walker_walk,VE_wasser_H15,C-C ensemble,89.57553824575821,13.436330058787128
+walker_walk,CQ_wasser_symlog_advoff_f64_H15,C-Q ensemble,87.53642372959125,13.130462948638614
+walker_walk,CQ_wasser_symlog_advpositive_only_f64_H15,C-Q ensemble (preserve high adv),89.42360612425473,13.413540377475249

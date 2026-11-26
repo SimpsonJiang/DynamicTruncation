@@ -1,0 +1,17 @@
+run,fold,c,n,targets,hits,tp,severe,severe_tp,target_loss,retrieved_loss,radius
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.0,800,41,74,40,9,8,1058.8165187835693,1026.4889545440674,0.8161983489990234
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.25,800,41,72,40,9,8,1058.8165187835693,1026.4889545440674,0.766197144985199
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.5,800,41,72,40,9,8,1058.8165187835693,1026.4889545440674,0.7251313924789429
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,2.0,800,41,72,40,9,8,1058.8165187835693,1026.4889545440674,0.6664904952049255
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.0,800,37,81,35,7,5,973.9220199584961,904.5847091674805,0.8341881632804871
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.25,800,37,87,35,7,5,973.9220199584961,904.5847091674805,0.8428990244865417
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.5,800,37,82,35,7,5,973.9220199584961,904.5847091674805,0.7856557369232178
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,2.0,800,37,80,34,7,5,973.9220199584961,880.7832794189453,0.7191189527511597
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.0,800,41,72,39,7,5,1070.1524333953857,1004.9303131103516,0.8112187385559082
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.25,800,41,72,39,7,5,1070.1524333953857,1004.9303131103516,0.7745770215988159
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.5,800,41,71,39,7,5,1070.1524333953857,1004.9303131103516,0.7258040308952332
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,2.0,800,41,70,39,7,5,1070.1524333953857,1004.9303131103516,0.6622489094734192
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.0,800,46,87,46,9,9,1176.7655429840088,1176.7655429840088,0.8524309992790222
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.25,800,46,87,46,9,9,1176.7655429840088,1176.7655429840088,0.8289146423339844
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.5,800,46,88,46,9,9,1176.7655429840088,1176.7655429840088,0.7931705117225647
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,2.0,800,46,88,46,9,9,1176.7655429840088,1176.7655429840088,0.7448351979255676

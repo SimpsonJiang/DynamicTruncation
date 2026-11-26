@@ -3,6 +3,8 @@ from tensordict import TensorDict
 from torchrl.data.replay_buffers import LazyTensorStorage, ReplayBuffer
 from torchrl.data.replay_buffers.samplers import SliceSampler
 
+from reward_bank import RewardBank, RewardBankConfig
+
 
 class ReplayNotReady(RuntimeError):
     """No committed sequence is available; retain the trainer update credit."""
@@ -19,6 +21,8 @@ class Buffer:
         self.generation = 0
         self.pending = {}
         self._last_frame_indices = None
+        bank_config = RewardBankConfig.from_settings(getattr(config, "reward_bank", None))
+        self.reward_bank = RewardBank(bank_config) if bank_config is not None else None
         self._buffer = ReplayBuffer(
             storage=LazyTensorStorage(max_size=config.max_size, device=self.storage_device, ndim=2),
             sampler=SliceSampler(
@@ -43,10 +47,14 @@ class Buffer:
     def add_transition(self, data):
         # This is batched data and lifted for storage.
         # (N, ...) -> (N, 1, ...), N=config.env_num
-        if not self.transactional:
+        if not self.transactional and self.reward_bank is None:
             return self._buffer.extend(data.unsqueeze(1))
-        data = data.clone()
+        data = data.clone() if self.transactional else data.clone(recurse=False)
         data["_generation"] = torch.full(data.batch_size, self.generation, dtype=torch.int64, device=data.device)
+        if not self.transactional:
+            indices = self._buffer.extend(data.unsqueeze(1))
+            self.generation += 1
+            return indices
         data["_ready"] = torch.ones(data.batch_size, dtype=torch.bool, device=data.device)
         staged = {}
         for slot in self.pending:
@@ -152,3 +160,9 @@ class Buffer:
         if self._buffer.storage.shape is None:
             return 0
         return self._buffer.storage.shape.numel()
+
+    def reward_bank_view(self):
+        return self.reward_bank.view(self._buffer.storage[:], self.device)
+
+    def refresh_reward_bank(self, index, get_feat, reward_head):
+        return self.reward_bank.maintain(self._buffer.storage[:], index, get_feat, reward_head, self.device)

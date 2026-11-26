@@ -1,0 +1,53 @@
+{
+  "model": {
+    "run": "logdir/VE_sigma_H15/dmc_hopper_hop_proprio_s200_1101",
+    "method": "logdir/VE_sigma_H15",
+    "date": "1101",
+    "seed": "200",
+    "eval": "0.21180827915668488",
+    "group": "low",
+    "producer": "False"
+  },
+  "metrics": [
+    {
+      "mode": "mode",
+      "n": 2000,
+      "min": 2.4038998222564167e-11,
+      "max": 0.13394227623939514,
+      "mean": 0.00012029047502437606,
+      "q99": 1.7923411141964608e-05,
+      "q999": 0.003612628499043673,
+      "exact_zero": 0,
+      "above_eps": 35,
+      "above01": 2,
+      "above10": 2,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.9998080780804157,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 0.0
+    },
+    {
+      "mode": "sample",
+      "n": 2000,
+      "min": 8.77007060723356e-12,
+      "max": 0.030697137117385864,
+      "mean": 3.2497424399480224e-05,
+      "q99": 2.6458512675162597e-05,
+      "q999": 0.0019690369283774005,
+      "exact_zero": 0,
+      "above_eps": 38,
+      "above01": 2,
+      "above10": 0,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.9999190159738064,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 0.0
+    }
+  ]
+}

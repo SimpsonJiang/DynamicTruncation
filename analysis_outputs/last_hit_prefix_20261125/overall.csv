@@ -1,0 +1,3 @@
+scope,tp,lost_tp,rescued_tp,added,added_target,added_nontarget,recovery,target_share_added,trajectories,trigger,multi,discounted_positions,longer,saved_vs_whole_added,saved_vs_whole_added_target,saved_vs_whole_added_nontarget
+any,19236.0,7044.7,2634.5,8517.9,2981.0,5536.9,0.37396908314051697,0.349968889045422,37632.0,10580.0,9657.0,116590.0,1526.0,4913.1,105.0,4808.1
+tail,19236.0,7044.7,2634.5,7172.4,2939.0,4233.4,0.37396908314051697,0.4097652110869444,37632.0,7435.0,6404.0,101726.0,1280.3,853.2,71.0,782.2

@@ -1,0 +1,8 @@
+run,eval,depth,tested,targets,hits,tp,raw_cross,score_cross,kept,lost,earlier,first,single_mild,joint_mild,joint_free,added_positions,added_target_all,all_targets_lost,all_positions_lost
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,8,3136,280,360,211,12,12.0,192.0,19.0,18.0,1.0,1.0,1.0,1.0,5.0,1.0,59.0,815.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,9,3136,278,357,210,13,11.0,191.0,19.0,16.0,3.0,3.0,4.0,4.0,10.0,4.0,59.0,857.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,10,3136,281,372,217,14,12.0,195.0,22.0,18.0,4.0,4.0,9.0,9.0,14.0,11.0,63.0,885.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,11,3136,284,370,217,17,16.0,191.0,26.0,25.0,1.0,1.0,8.0,8.0,14.0,11.0,65.0,920.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,12,3136,279,346,205,17,9.0,180.0,25.0,24.0,1.0,1.0,8.0,8.0,13.0,8.0,74.0,950.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,13,3136,284,355,208,20,13.0,180.0,28.0,27.0,1.0,1.0,8.0,8.0,13.0,10.0,77.0,972.0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,216.68307495117188,14,3136,281,338,196,11,7.0,178.0,18.0,17.0,1.0,1.0,6.0,6.0,12.0,6.0,81.0,999.0

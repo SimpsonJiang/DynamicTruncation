@@ -1,0 +1,37 @@
+run,eval,group,fold,source,n_bank,radius,tested,positive,hits,tp,same_source_tp
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,all,48,0.6704552173614502,800,83,75,56,55
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,all,64,0.7642406225204468,800,69,134,67,67
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,all,64,0.5681566596031189,800,46,59,41,41
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,all,48,0.7720614075660706,800,82,145,81,81
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,CC low,48,0.6704552173614502,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,CC high,48,0.6704552173614502,100,19,1,1,1
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,CQ high,48,0.6704552173614502,100,32,34,29,28
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,CQ off high,48,0.6704552173614502,100,12,9,7,7
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,CQ H32 middle,48,0.6704552173614502,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,VE baseline high,48,0.6704552173614502,100,20,31,19,19
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,VE sigma low,48,0.6704552173614502,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,0,Uniform random,48,0.6704552173614502,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,CC low,64,0.7642406225204468,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,CC high,64,0.7642406225204468,100,16,18,14,14
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,CQ high,64,0.7642406225204468,100,30,48,30,30
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,CQ off high,64,0.7642406225204468,100,9,26,9,9
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,CQ H32 middle,64,0.7642406225204468,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,VE baseline high,64,0.7642406225204468,100,14,42,14,14
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,VE sigma low,64,0.7642406225204468,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,1,Uniform random,64,0.7642406225204468,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,CC low,64,0.5681566596031189,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,CC high,64,0.5681566596031189,100,0,1,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,CQ high,64,0.5681566596031189,100,31,32,28,28
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,CQ off high,64,0.5681566596031189,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,CQ H32 middle,64,0.5681566596031189,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,VE baseline high,64,0.5681566596031189,100,15,26,13,13
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,VE sigma low,64,0.5681566596031189,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,2,Uniform random,64,0.5681566596031189,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,CC low,48,0.7720614075660706,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,CC high,48,0.7720614075660706,100,19,33,19,19
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,CQ high,48,0.7720614075660706,100,31,45,31,31
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,CQ off high,48,0.7720614075660706,100,14,25,13,13
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,CQ H32 middle,48,0.7720614075660706,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,VE baseline high,48,0.7720614075660706,100,18,42,18,18
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,VE sigma low,48,0.7720614075660706,100,0,0,0,0
+logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s42_1122,126.58747863769531,high,3,Uniform random,48,0.7720614075660706,100,0,0,0,0

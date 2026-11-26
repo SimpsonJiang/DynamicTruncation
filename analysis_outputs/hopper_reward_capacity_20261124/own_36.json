@@ -1,0 +1,53 @@
+{
+  "model": {
+    "run": "logdir/VE_sigma_H15/dmc_hopper_hop_proprio_s300_1101",
+    "method": "logdir/VE_sigma_H15",
+    "date": "1101",
+    "seed": "300",
+    "eval": "0.0",
+    "group": "low",
+    "producer": "False"
+  },
+  "metrics": [
+    {
+      "mode": "mode",
+      "n": 2000,
+      "min": 2.6483405312499597e-12,
+      "max": 8.19419165054569e-06,
+      "mean": 7.100910970336827e-09,
+      "q99": 3.1844343340026094e-08,
+      "q999": 6.460524930957865e-07,
+      "exact_zero": 0,
+      "above_eps": 1,
+      "above01": 0,
+      "above10": 0,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.9999999905824661,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 8.593668462708592e-05
+    },
+    {
+      "mode": "sample",
+      "n": 2000,
+      "min": 2.527223872880735e-12,
+      "max": 0.0009392822976224124,
+      "mean": 5.221806418376218e-07,
+      "q99": 4.43943652612688e-07,
+      "q999": 3.6024790024373274e-06,
+      "exact_zero": 0,
+      "above_eps": 8,
+      "above01": 0,
+      "above10": 0,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.9999991745650768,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 0.00014465494314208627
+    }
+  ]
+}

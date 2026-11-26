@@ -1,0 +1,37 @@
+run,eval,group,fold,source,n_bank,radius,tested,positive,hits,tp,same_source_tp
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,all,48,0.8523532152175903,800,87,98,73,73
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,all,64,0.941998302936554,800,76,148,74,74
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,all,64,0.8019920587539673,800,46,68,44,44
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,all,48,0.8879594206809998,800,96,112,73,73
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,CC low,48,0.8523532152175903,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,CC high,48,0.8523532152175903,100,19,15,13,13
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,CQ high,48,0.8523532152175903,100,32,35,30,30
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,CQ off high,48,0.8523532152175903,100,16,13,10,10
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,CQ H32 middle,48,0.8523532152175903,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,VE baseline high,48,0.8523532152175903,100,20,35,20,20
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,VE sigma low,48,0.8523532152175903,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,0,Uniform random,48,0.8523532152175903,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,CC low,64,0.941998302936554,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,CC high,64,0.941998302936554,100,17,20,15,15
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,CQ high,64,0.941998302936554,100,30,49,30,30
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,CQ off high,64,0.941998302936554,100,15,35,15,15
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,CQ H32 middle,64,0.941998302936554,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,VE baseline high,64,0.941998302936554,100,14,44,14,14
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,VE sigma low,64,0.941998302936554,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,1,Uniform random,64,0.941998302936554,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,CC low,64,0.8019920587539673,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,CC high,64,0.8019920587539673,100,0,1,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,CQ high,64,0.8019920587539673,100,31,36,29,29
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,CQ off high,64,0.8019920587539673,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,CQ H32 middle,64,0.8019920587539673,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,VE baseline high,64,0.8019920587539673,100,15,31,15,15
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,VE sigma low,64,0.8019920587539673,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,2,Uniform random,64,0.8019920587539673,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,CC low,48,0.8879594206809998,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,CC high,48,0.8879594206809998,100,27,13,12,12
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,CQ high,48,0.8879594206809998,100,31,38,31,31
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,CQ off high,48,0.8879594206809998,100,20,19,12,12
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,CQ H32 middle,48,0.8879594206809998,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,VE baseline high,48,0.8879594206809998,100,18,42,18,18
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,VE sigma low,48,0.8879594206809998,100,0,0,0,0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s1_1122,0.002242884039878845,low,3,Uniform random,48,0.8879594206809998,100,0,0,0,0

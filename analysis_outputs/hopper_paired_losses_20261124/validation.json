@@ -1,0 +1,19 @@
+{
+  "input_sha256": {
+    "observations.npz": "29b2c806c6f9146e32bd1eb26a635c83be31f114ae40188d73dda73046996263",
+    "checkpoints.csv": "05db57efa5e8dae03717c35fa2b52d7cbb16d58dc71d2a0d72fcf7a27aa2c8a2",
+    "episodes.csv": "a6c95c27809842e084241b4352a07aaf097cfab30bad9dcb0710d860fa2937ce"
+  },
+  "checkpoint_count": 70,
+  "paired_steps": 1120000,
+  "matched_episode_strata": 6720,
+  "max_abs_difference_from_previous_rec": {
+    "total": 1.7763568394002505e-15,
+    "position": 0.0,
+    "velocity": 0.0,
+    "touch": 0.0,
+    "rootz": 0.0,
+    "rooty": 0.0,
+    "joints": 0.0
+  }
+}

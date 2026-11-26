@@ -1,0 +1,15 @@
+run,eval,scope,depth,tp,lost_tp,rescued_tp,added,added_target,added_nontarget
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,8,273,139.7,15.3,55.2,18.0,37.2
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,9,252,134.8,17.8,56.7,21.1,35.6
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,10,254,142.2,17.4,57.1,21.2,35.9
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,11,266,154.6,21.0,56.8,23.2,33.6
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,12,268,163.6,24.8,63.9,24.8,39.1
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,13,263,164.6,32.1,70.5,32.6,37.9
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,any,14,250,162.9,31.8,71.8,33.6,38.2
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,8,273,139.7,15.3,38.3,16.3,22.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,9,252,134.8,17.8,42.5,20.8,21.7
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,10,254,142.2,17.4,46.0,21.2,24.8
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,11,266,154.6,21.0,47.4,23.2,24.2
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,12,268,163.6,24.8,55.7,24.8,30.9
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,13,263,164.6,32.1,64.4,32.6,31.8
+logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_hopper_hop_proprio_s100_1122,1.6510737359523775,tail,14,250,162.9,31.8,66.5,33.6,32.9

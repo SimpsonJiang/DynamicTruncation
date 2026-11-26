@@ -1,0 +1,359 @@
+{
+  "task": "finger_spin",
+  "modality": "vision",
+  "horizon": 15,
+  "seeds": [
+    0,
+    100,
+    200
+  ],
+  "source_figure": "figures/dmc_vision/eval_finger_spin_vision.png",
+  "source_metadata": "logdir/diagnostics/dmc_vision_finger_spin_20261124/scores.json",
+  "aggregation": "Each seed: mean over all logged training points; then equal mean across three seeds. Actual post-bypass keep rate.",
+  "retained_steps_definition": "Mean effective_horizon = 15 * mean keep_rate; excludes final bootstrap state.",
+  "baseline_policy": "Truncation disabled; exact keep_rate=100% and retained_steps=15.",
+  "summary": [
+    {
+      "method": "baseline",
+      "keep_rate_pct": 100.0,
+      "mean_retained_steps": 15.0,
+      "seed_sample_sd_keep_rate_pct": 0.0,
+      "seed_sample_sd_retained_steps": 0.0
+    },
+    {
+      "method": "CC, raw32",
+      "keep_rate_pct": 84.45095916094867,
+      "mean_retained_steps": 12.667643229166666,
+      "seed_sample_sd_keep_rate_pct": 0.857068074547435,
+      "seed_sample_sd_retained_steps": 0.1285601963565806
+    },
+    {
+      "method": "CC adv-off",
+      "keep_rate_pct": 94.58703066579143,
+      "mean_retained_steps": 14.188053871268657,
+      "seed_sample_sd_keep_rate_pct": 0.5877687947589074,
+      "seed_sample_sd_retained_steps": 0.08816530416605745
+    },
+    {
+      "method": "CC adv-pos",
+      "keep_rate_pct": 98.14422310485968,
+      "mean_retained_steps": 14.721632721807628,
+      "seed_sample_sd_keep_rate_pct": 0.14842116574121086,
+      "seed_sample_sd_retained_steps": 0.022263195232883327
+    },
+    {
+      "method": "CC eps0.05 adv-off",
+      "keep_rate_pct": 95.52656057264477,
+      "mean_retained_steps": 14.328983338515755,
+      "seed_sample_sd_keep_rate_pct": 0.20323719795392436,
+      "seed_sample_sd_retained_steps": 0.030485590761151593
+    },
+    {
+      "method": "CC eps0.05 adv-pos",
+      "keep_rate_pct": 98.14799119584002,
+      "mean_retained_steps": 14.722197929622718,
+      "seed_sample_sd_keep_rate_pct": 0.5051276716792046,
+      "seed_sample_sd_retained_steps": 0.07576915126066844
+    },
+    {
+      "method": "CQ adv-off",
+      "keep_rate_pct": 75.11287251515175,
+      "mean_retained_steps": 11.266930322346601,
+      "seed_sample_sd_keep_rate_pct": 1.9865205738644405,
+      "seed_sample_sd_retained_steps": 0.29797808742279236
+    },
+    {
+      "method": "CQ adv-pos",
+      "keep_rate_pct": 86.18705840055424,
+      "mean_retained_steps": 12.9280582763267,
+      "seed_sample_sd_keep_rate_pct": 10.370857021682571,
+      "seed_sample_sd_retained_steps": 1.555628581259937
+    },
+    {
+      "method": "CQ eps0.05 adv-off",
+      "keep_rate_pct": 78.73663757966328,
+      "mean_retained_steps": 11.810495050787729,
+      "seed_sample_sd_keep_rate_pct": 11.314540349896799,
+      "seed_sample_sd_retained_steps": 1.69718098812153
+    },
+    {
+      "method": "CQ eps0.05 adv-pos",
+      "keep_rate_pct": 88.1667760869559,
+      "mean_retained_steps": 13.225015871165008,
+      "seed_sample_sd_keep_rate_pct": 1.8745189228463142,
+      "seed_sample_sd_retained_steps": 0.28117780612480714
+    }
+  ],
+  "per_seed": [
+    {
+      "method": "baseline",
+      "seed": 0,
+      "keep_rate_pct": 100.0,
+      "mean_retained_steps": 15.0,
+      "logged_points": 0,
+      "source": "logdir/VE_baseline_H15/dmc_finger_spin_vision_s0_1029/metrics.jsonl",
+      "sha256": "84396ec6a485b2b864dc196ada8e2b828e1c4fe218f6055605de8f3000486704"
+    },
+    {
+      "method": "baseline",
+      "seed": 100,
+      "keep_rate_pct": 100.0,
+      "mean_retained_steps": 15.0,
+      "logged_points": 0,
+      "source": "logdir/VE_baseline_H15/dmc_finger_spin_vision_s100_1029/metrics.jsonl",
+      "sha256": "8e1124629c1dcde3e05c57e319a93fe52cf50acd9db17b4e61f9d7066fb511c3"
+    },
+    {
+      "method": "baseline",
+      "seed": 200,
+      "keep_rate_pct": 100.0,
+      "mean_retained_steps": 15.0,
+      "logged_points": 0,
+      "source": "logdir/VE_baseline_H15/dmc_finger_spin_vision_s200_1029/metrics.jsonl",
+      "sha256": "13da1760471324f24ca81fb79a3626b0730326b033e3fcee35edf7a620dd2ca8"
+    },
+    {
+      "method": "CC, raw32",
+      "seed": 0,
+      "keep_rate_pct": 85.43717404503134,
+      "mean_retained_steps": 12.815575443097014,
+      "logged_points": 201,
+      "source": "logdir/VE_wasser_H15/dmc_finger_spin_vision_s0_1027/metrics.jsonl",
+      "sha256": "644c2eaa37e693ae9b2ac05833c15452f0be68ab724ccb4210ea78ef68558552"
+    },
+    {
+      "method": "CC, raw32",
+      "seed": 100,
+      "keep_rate_pct": 84.02927185765546,
+      "mean_retained_steps": 12.60439015858209,
+      "logged_points": 201,
+      "source": "logdir/VE_wasser_H15/dmc_finger_spin_vision_s100_1027/metrics.jsonl",
+      "sha256": "99a5d3567cbaa1410b376f93005bfae218c4341b8763326894eb69fc517fcde8"
+    },
+    {
+      "method": "CC, raw32",
+      "seed": 200,
+      "keep_rate_pct": 83.88643158015921,
+      "mean_retained_steps": 12.582964085820896,
+      "logged_points": 201,
+      "source": "logdir/VE_wasser_H15/dmc_finger_spin_vision_s200_1027/metrics.jsonl",
+      "sha256": "e7ddf43f6629b558a399525e6964a363b8ab0aa71200fb82a72b753ba409bbfd"
+    },
+    {
+      "method": "CC adv-off",
+      "seed": 0,
+      "keep_rate_pct": 94.2978191731581,
+      "mean_retained_steps": 14.144672147077115,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "34fa63d3d542b00d6282e796b84a01d181b7141c03c202f45c6baf05f2dc375d"
+    },
+    {
+      "method": "CC adv-off",
+      "seed": 100,
+      "keep_rate_pct": 94.1999036874344,
+      "mean_retained_steps": 14.12998484141791,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "4c1bedee4333e981aeabf3105f358374cb440bc159c8fb40281052aed9cd805c"
+    },
+    {
+      "method": "CC adv-off",
+      "seed": 200,
+      "keep_rate_pct": 95.26336913678183,
+      "mean_retained_steps": 14.289504625310945,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "f9e84412a7640843a1840eea6496149a39d0726e92e7d8d394971f0a271f1624"
+    },
+    {
+      "method": "CC adv-pos",
+      "seed": 0,
+      "keep_rate_pct": 98.27020989721687,
+      "mean_retained_steps": 14.740530744713931,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "df69acdfa98fb376ec45374fc4dc1c7beea92a168240775b9c0c6763debf7a3f"
+    },
+    {
+      "method": "CC adv-pos",
+      "seed": 100,
+      "keep_rate_pct": 98.18184948086146,
+      "mean_retained_steps": 14.727276702425373,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "caeaf59efe526e7cd7b7d6e589e8ddd0f5bec3ac4cfb6a6cd4854ab355d5c9fc"
+    },
+    {
+      "method": "CC adv-pos",
+      "seed": 200,
+      "keep_rate_pct": 97.98060993650066,
+      "mean_retained_steps": 14.697090718283581,
+      "logged_points": 201,
+      "source": "logdir/CC_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "dc277c39eb8e1185b413a5c0d7cdeaea6b3f6611d0f8d3652b69b61a53d767c7"
+    },
+    {
+      "method": "CC eps0.05 adv-off",
+      "seed": 0,
+      "keep_rate_pct": 95.42007259468535,
+      "mean_retained_steps": 14.313010144589553,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "bb7f442a01055e4082cd59db8277c069fae50981d76d5b8aa593ae822abdbfe3"
+    },
+    {
+      "method": "CC eps0.05 adv-off",
+      "seed": 100,
+      "keep_rate_pct": 95.39869522573936,
+      "mean_retained_steps": 14.309803521455224,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "d44b836f4d2e9b1e294d39ce6ab5dca4dff6a843be48b59432443f06646a726c"
+    },
+    {
+      "method": "CC eps0.05 adv-off",
+      "seed": 200,
+      "keep_rate_pct": 95.7609138975096,
+      "mean_retained_steps": 14.364136349502488,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "aa79ee52157b872a3e2ec31c535d897cca5660cf462b47522b1af779cdf22c4b"
+    },
+    {
+      "method": "CC eps0.05 adv-pos",
+      "seed": 0,
+      "keep_rate_pct": 98.28135222937931,
+      "mean_retained_steps": 14.742202075559701,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "9527f6f3db155dd26d8842a65df177ea99a3aefeb3bd23b41f7fae3755d7fe5d"
+    },
+    {
+      "method": "CC eps0.05 adv-pos",
+      "seed": 100,
+      "keep_rate_pct": 98.57305765745059,
+      "mean_retained_steps": 14.785957905783581,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "6314329a3be58a57fa3df7109e8ef82192318350816e83f8dec957b60ed9cbcb"
+    },
+    {
+      "method": "CC eps0.05 adv-pos",
+      "seed": 200,
+      "keep_rate_pct": 97.58956370069019,
+      "mean_retained_steps": 14.638433807524876,
+      "logged_points": 201,
+      "source": "logdir/CC_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "227c62780ffc4fe9c28bb0067b34eb463239d398d0e57c17b7b95888b3a20c12"
+    },
+    {
+      "method": "CQ adv-off",
+      "seed": 0,
+      "keep_rate_pct": 75.65091578521539,
+      "mean_retained_steps": 11.347636815920398,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "0d00dd0ebee077c8333f20537409dd74d49eb3b4bd10ada8e72edcc2161debaa"
+    },
+    {
+      "method": "CQ adv-off",
+      "seed": 100,
+      "keep_rate_pct": 72.91275117527786,
+      "mean_retained_steps": 10.93691211909204,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "e2b228a6c740d38386028b665d5d85b797e8325af29e68f299e1678a355349a1"
+    },
+    {
+      "method": "CQ adv-off",
+      "seed": 200,
+      "keep_rate_pct": 76.774950584962,
+      "mean_retained_steps": 11.516242032027364,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "6eb26bcc35ec811717e8e31e166d34137c781839254bf859c8e97793b08ab19c"
+    },
+    {
+      "method": "CQ adv-pos",
+      "seed": 0,
+      "keep_rate_pct": 77.13865886873273,
+      "mean_retained_steps": 11.57079835199005,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "292f919f76dc3441acdc9838c45ab4a2aa14e59c551a20f65f14464ee3d2f339"
+    },
+    {
+      "method": "CQ adv-pos",
+      "seed": 100,
+      "keep_rate_pct": 97.50460232075174,
+      "mean_retained_steps": 14.625689909825871,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "236f4628fd441aed0f9a595ef20ca5a4151c6fada31b607afa60ed271ed767f2"
+    },
+    {
+      "method": "CQ adv-pos",
+      "seed": 200,
+      "keep_rate_pct": 83.91791401217826,
+      "mean_retained_steps": 12.587686567164178,
+      "logged_points": 201,
+      "source": "logdir/CQ_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "1010cb285dca18725e2d7d8f42d94a885cd37964596e6cf854843fd4a9574cd2"
+    },
+    {
+      "method": "CQ eps0.05 adv-off",
+      "seed": 0,
+      "keep_rate_pct": 73.4836272042782,
+      "mean_retained_steps": 11.02254353233831,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "58c72cc10e659b676ae527ff066cad1ac79f8e1b77f0fbcc8b712bf918b97f8a"
+    },
+    {
+      "method": "CQ eps0.05 adv-off",
+      "seed": 100,
+      "keep_rate_pct": 71.00344997140306,
+      "mean_retained_steps": 10.650516946517413,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "1efe828b1f598992e5b6a87a75240a593faf05a1fd7f4a6183d238993fd51966"
+    },
+    {
+      "method": "CQ eps0.05 adv-off",
+      "seed": 200,
+      "keep_rate_pct": 91.72283556330856,
+      "mean_retained_steps": 13.758424673507463,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "e8a811c5a2d840d93159bfd0fce9a96d2e6803ccc31b6639c1791a35ee22e194"
+    },
+    {
+      "method": "CQ eps0.05 adv-pos",
+      "seed": 0,
+      "keep_rate_pct": 86.60836824730261,
+      "mean_retained_steps": 12.991254664179104,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s0_1122/metrics.jsonl",
+      "sha256": "fa22c6a0be5a9c405eac003912bec04ed09b134c8b51c3aa90bc4f8d8c33fc27"
+    },
+    {
+      "method": "CQ eps0.05 adv-pos",
+      "seed": 100,
+      "keep_rate_pct": 90.24688159648458,
+      "mean_retained_steps": 13.537031638681592,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s100_1122/metrics.jsonl",
+      "sha256": "eab3b8845bb8af48d7175f6a041e911400a259640a72ff6371787d334896beab"
+    },
+    {
+      "method": "CQ eps0.05 adv-pos",
+      "seed": 200,
+      "keep_rate_pct": 87.64507841708054,
+      "mean_retained_steps": 13.146761310634329,
+      "logged_points": 201,
+      "source": "logdir/CQ_eps0.05_recoff_wasser_symlog_advpositive_only_f64_H15/dmc_finger_spin_vision_s200_1122/metrics.jsonl",
+      "sha256": "e1be0cde8fbc84124bb915855a8b4923ef3c264f592ab37d654a97d4d29386d3"
+    }
+  ]
+}

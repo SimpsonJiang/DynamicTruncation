@@ -18,6 +18,7 @@ batch_size: 16
 batch_length: 64
 
 buffer:
+  reward_bank: ${oc.select:model.dynamic_trunc.reward_bank,null}
   batch_size: ${batch_size}
   batch_length: ${batch_length}
   max_size: 5e5

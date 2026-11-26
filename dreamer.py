@@ -15,6 +15,7 @@ import rssm
 import tools
 from networks import Projector
 from optim import LaProp, clip_grad_agc_
+from reward_bank import RewardBankConfig, discount_reward_prefix
 from tools import to_f32
 from truncation import (
     AdvantageScaleEMA,
@@ -87,6 +88,9 @@ class Dreamer(nn.Module):
 
         trunc = config.get("dynamic_trunc", {})
         self.dynamic_trunc_enabled = bool(trunc.get("enabled", True))
+        self.reward_bank_config = RewardBankConfig.from_settings(trunc.get("reward_bank"))
+        if self.reward_bank_config is not None and (not self.dynamic_trunc_enabled or self.uncer_metric != "wasser"):
+            raise ValueError("reward_bank requires dynamic_trunc.enabled=true and uncer_metric=wasser")
         self.dynamic_trunc_warmup_steps = trunc.get("warmup_steps", 50_000)
         if (
             isinstance(self.dynamic_trunc_warmup_steps, bool)
@@ -577,13 +581,13 @@ class Dreamer(nn.Module):
             self.reconstruction_config is not None
             and self.reconstruction_updates % self.reconstruction_config.candidates.refresh_every_updates == 0
         )
+        grad_kwargs = {"truncation_active": truncation_active}
+        if self.reconstruction_config is not None:
+            grad_kwargs["collect_candidates"] = collect_candidates
+        if self.reward_bank_config is not None:
+            grad_kwargs["bank_view"] = replay_buffer.reward_bank_view()
         with autocast(device_type=self.device.type, dtype=torch.float16):
-            if self.reconstruction_config is None:
-                (stoch, deter), mets = self._cal_grad(p_data, initial, truncation_active=truncation_active)
-            else:
-                (stoch, deter), mets = self._cal_grad(
-                    p_data, initial, truncation_active=truncation_active, collect_candidates=collect_candidates
-                )
+            (stoch, deter), mets = self._cal_grad(p_data, initial, **grad_kwargs)
         self._reconstruction_candidates = mets.pop("_candidates", None)
         self.reconstruction_updates += 1
         self._scaler.unscale_(self._optimizer)  # unscale grads in params
@@ -627,9 +631,11 @@ class Dreamer(nn.Module):
         metrics.update(mets)
         # update latent vectors in replay buffer
         replay_buffer.update(index, stoch.detach(), deter.detach())
+        if self.reward_bank_config is not None:
+            metrics.update(replay_buffer.refresh_reward_bank(index, self.rssm.get_feat, self.reward))
         return metrics
 
-    def _cal_grad(self, data, initial, *, truncation_active=None, collect_candidates=False):
+    def _cal_grad(self, data, initial, *, truncation_active=None, collect_candidates=False, bank_view=None):
         """Compute gradients for one batch.
 
         Notes
@@ -784,6 +790,16 @@ class Dreamer(nn.Module):
             threshold = self.trunc_kappa(raw_threshold)
             if truncation_active:
                 prefix_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
+                if bank_view is not None:
+                    before_bank = prefix_mask.float().sum(dim=1).mean()
+                    trunc_score, hits = discount_reward_prefix(
+                        trunc_score, imag_feat[:, 1:, -post_deter.shape[-1]:], bank_view, self.reward_bank_config
+                    )
+                    prefix_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
+                    metrics["imag_trunc_score"] = trunc_score.mean(dim=0)
+                    metrics["reward_bank/hit_rate"] = hits.float().mean()
+                    metrics["reward_bank/trajectory_hit_rate"] = hits.any(dim=1).float().mean()
+                    metrics["reward_bank/horizon_before"] = before_bank
                 trunc_mask, bypass_rate = apply_trajectory_bypass(prefix_mask, self.dynamic_trunc_bypass_prob)
                 loss_mask = normalized_mask(trunc_mask)
                 last = mask_to_last(trunc_mask)
@@ -799,6 +815,12 @@ class Dreamer(nn.Module):
                 effective_horizon = imag_uncertainty.new_tensor(float(self.imag_horizon))
                 horizon_before_bypass = effective_horizon
                 bypass_rate = imag_uncertainty.new_zeros(())
+                if bank_view is not None:
+                    metrics["reward_bank/hit_rate"] = bypass_rate
+                    metrics["reward_bank/trajectory_hit_rate"] = bypass_rate
+                    metrics["reward_bank/horizon_before"] = effective_horizon
+            if bank_view is not None:
+                metrics["reward_bank/horizon_after"] = horizon_before_bypass
             metrics["dynamic_trunc/active"] = imag_uncertainty.new_tensor(float(truncation_active))
             metrics["dynamic_trunc/threshold_raw"] = raw_threshold
             metrics["dynamic_trunc/threshold"] = threshold

@@ -1,0 +1,15 @@
+run,eval,scope,depth,tp,lost_tp,rescued_tp,added,added_target,added_nontarget
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,8,253,54.0,26.0,62.0,28.0,34.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,9,243,51.0,21.0,66.0,25.0,41.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,10,241,55.0,20.0,65.0,27.0,38.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,11,267,68.0,24.0,65.0,28.0,37.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,12,265,76.0,28.0,66.0,31.0,35.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,13,257,74.0,27.0,67.0,31.0,36.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,any,14,247,68.0,25.0,66.0,27.0,39.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,8,253,54.0,26.0,56.0,28.0,28.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,9,243,51.0,21.0,60.0,25.0,35.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,10,241,55.0,20.0,59.0,27.0,32.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,11,267,68.0,24.0,59.0,28.0,31.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,12,265,76.0,28.0,60.0,31.0,29.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,13,257,74.0,27.0,61.0,31.0,30.0
+logdir/CC_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0.015156891942024232,tail,14,247,68.0,25.0,60.0,27.0,33.0

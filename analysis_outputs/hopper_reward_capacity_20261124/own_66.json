@@ -1,0 +1,53 @@
+{
+  "model": {
+    "run": "logdir/new_dreamers/new_VE_wasser_H15/dmc_hopper_hop_proprio_s42_1102",
+    "method": "logdir/new_dreamers/new_VE_wasser_H15",
+    "date": "1102",
+    "seed": "42",
+    "eval": "0.36279019713401794",
+    "group": "low",
+    "producer": "False"
+  },
+  "metrics": [
+    {
+      "mode": "mode",
+      "n": 2000,
+      "min": 6.568651330328412e-13,
+      "max": 0.02568606287240982,
+      "mean": 3.960153480875306e-05,
+      "q99": 0.00022830324509413833,
+      "q999": 0.010901705548167061,
+      "exact_zero": 0,
+      "above_eps": 53,
+      "above01": 3,
+      "above10": 0,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.999785084605217,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 0.0
+    },
+    {
+      "mode": "sample",
+      "n": 2000,
+      "min": 4.1060639046838765e-13,
+      "max": 0.021778687834739685,
+      "mean": 2.8774731617886573e-05,
+      "q99": 0.0001707382874155874,
+      "q999": 0.005106928603257829,
+      "exact_zero": 0,
+      "above_eps": 41,
+      "above01": 2,
+      "above10": 0,
+      "above50": 0,
+      "above1": 0,
+      "p0": 0.9998348625600338,
+      "n_true_ge01": 0,
+      "both_ge01": 0,
+      "real_at_max": 0.0,
+      "mean_return": 2.8260428734938614e-05
+    }
+  ]
+}

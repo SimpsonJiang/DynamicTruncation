@@ -1,0 +1,17 @@
+run,fold,c,n,targets,hits,tp,severe,severe_tp,target_loss,retrieved_loss,radius
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.0,800,34,67,28,11,9,796.4885292053223,651.9611930847168,0.6218518018722534
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.25,800,34,69,28,11,9,796.4885292053223,652.9072494506836,0.6163259148597717
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,1.5,800,34,69,29,11,9,796.4885292053223,676.9718971252441,0.5903075337409973
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,0,2.0,800,34,63,28,11,8,796.4885292053223,647.66965675354,0.5544894337654114
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.0,800,41,99,36,6,4,935.8250751495361,819.7513294219971,0.6850035190582275
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.25,800,41,98,37,6,5,935.8250751495361,844.8996829986572,0.696363627910614
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,1.5,800,41,99,37,6,5,935.8250751495361,844.8996829986572,0.6813762187957764
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,1,2.0,800,41,98,37,6,5,935.8250751495361,844.8996829986572,0.6192166209220886
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.0,800,33,39,22,11,8,777.6213436126709,519.9032287597656,0.558458685874939
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.25,800,33,36,22,11,9,777.6213436126709,524.5297698974609,0.5479685664176941
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,1.5,800,33,32,22,11,9,777.6213436126709,524.5297698974609,0.528143048286438
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,2,2.0,800,33,34,23,11,9,777.6213436126709,545.2138423919678,0.4987485110759735
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.0,800,54,84,48,5,4,1182.6289291381836,1050.8096714019775,0.5856151580810547
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.25,800,54,81,47,5,5,1182.6289291381836,1033.5453624725342,0.5718129277229309
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,1.5,800,54,87,49,5,5,1182.6289291381836,1075.7248859405518,0.5742201805114746
+logdir/CQ_eps0.05_recoff_wasser_symlog_advoff_f64_H15/dmc_hopper_hop_proprio_s42_1122,3,2.0,800,54,85,46,5,5,1182.6289291381836,1009.8949699401855,0.5579087734222412
