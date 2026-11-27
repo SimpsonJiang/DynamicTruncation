@@ -216,11 +216,12 @@ class RSSM(nn.Module):
         deters = torch.stack(deters, dim=1)
         return stochs, deters
 
-    def get_feat(self, stoch, deter):
+    @staticmethod
+    def get_feat(stoch, deter):
         """Flatten stoch and concatenate with deter."""
         # (B, S, K), (B, D)
         # (B, S*K)
-        stoch = stoch.reshape(*stoch.shape[:-2], self._stoch * self._discrete)
+        stoch = stoch.flatten(start_dim=-2)
         # (B, S*K + D)
         return torch.cat([stoch, deter], -1)
 

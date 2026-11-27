@@ -6,6 +6,8 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
+from rssm import RSSM
+
 
 @dataclass(frozen=True)
 class RewardBankConfig:
@@ -17,6 +19,7 @@ class RewardBankConfig:
     discount_factor: float = 1.25
     matcher: str = "knn"
     loss_scale_ratio: float = 1.0
+    distance_input: str = "deter"
 
     @classmethod
     def from_settings(cls, settings):
@@ -32,6 +35,8 @@ class RewardBankConfig:
             raise ValueError("reward_bank requires 1 <= k <= capacity (integers)")
         if cfg.matcher not in ("knn", "kde"):
             raise ValueError("reward_bank.matcher must be knn or kde")
+        if cfg.distance_input not in ("deter", "feature"):
+            raise ValueError("reward_bank.distance_input must be deter or feature")
         if cfg.matcher == "kde" and cfg.capacity < 3:
             raise ValueError("reward_bank.matcher=kde requires capacity >= 3")
         for name in ("loss_quantile", "radius_quantile", "ema_decay", "discount_factor", "loss_scale_ratio"):
@@ -98,7 +103,7 @@ def match_score(query, keys, valid, config, widths=None):
 
 @torch.no_grad()
 def discount_reward_prefix(scores, arrival_deter, view, config):
-    """Match [B*T, H, D] arrival states and adjust their incoming [B*T, H, 1] transition scores."""
+    """Match [B*T, H, D] arrival vectors (deter or feature) and discount the incoming transition scores."""
     keys, valid, threshold, *widths = view
     score = match_score(arrival_deter, keys, valid, config, *widths)
     hits = score <= threshold if config.matcher == "knn" else score >= threshold
@@ -166,11 +171,17 @@ class RewardBank:
 
     def _keys(self, storage, device):
         deter = storage["deter"]
-        keys = torch.zeros(self.config.capacity, deter.shape[-1], device=device, dtype=torch.float32)
+        dim = deter.shape[-1]
+        if self.config.distance_input == "feature":
+            dim += math.prod(storage["stoch"].shape[-2:])
+        keys = torch.zeros(self.config.capacity, dim, device=device, dtype=torch.float32)
         n = len(self._entries)
         if n:
             times, slots, _ = torch.tensor(self.refs, device=deter.device).T
-            keys[:n] = F.normalize(deter[times, slots].to(device=device, dtype=torch.float32), dim=-1)
+            vectors = deter[times, slots]
+            if self.config.distance_input == "feature":
+                vectors = RSSM.get_feat(storage["stoch"][times, slots], vectors)
+            keys[:n] = F.normalize(vectors.to(device=device, dtype=torch.float32), dim=-1)
         valid = torch.arange(self.config.capacity, device=device) < n
         return keys, valid
 
@@ -207,7 +218,7 @@ class RewardBank:
     @torch.no_grad()
     def maintain(self, storage, index, get_feat, reward_head, device):
         """After latent writeback, score each distinct stored row once with the updated head."""
-        self._prune(storage)
+        self._prune(storage)  # 如果buffer中的某一feature被覆写了，那reward bank也要去除、修剪（prune）之
         coords = torch.stack(index, dim=-1).to(storage.device)
         old_count = len(self._entries)
         old = coords.new_tensor(self.refs).reshape(-1, 3)[:, :2]
@@ -266,7 +277,8 @@ class RewardBank:
             widths = self._prepare_widths(keys)
             knn = self.config.matcher == "knn"
             if cal_ids.numel() >= self.min_entries and (knn or self.bandwidth is not None):
-                scores = match_score(deter[cal_ids], keys, valid, self.config, widths)
+                calibration = feat if self.config.distance_input == "feature" else deter
+                scores = match_score(calibration[cal_ids], keys, valid, self.config, widths)
                 quantile = self.config.radius_quantile if knn else 1 - self.config.radius_quantile
                 self.threshold = self._smooth(self.threshold, torch.quantile(scores, quantile))
         self.updates += 1

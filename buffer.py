@@ -161,8 +161,8 @@ class Buffer:
             return 0
         return self._buffer.storage.shape.numel()
 
-    def reward_bank_view(self):
+    def reward_bank_view(self): # 取出库供想象轨迹查询
         return self.reward_bank.view(self._buffer.storage[:], self.device)
 
-    def refresh_reward_bank(self, index, get_feat, reward_head):
+    def refresh_reward_bank(self, index, get_feat, reward_head):# buffer.update()后刷新库
         return self.reward_bank.maintain(self._buffer.storage[:], index, get_feat, reward_head, self.device)

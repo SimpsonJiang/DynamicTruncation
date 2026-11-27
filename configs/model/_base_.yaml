@@ -48,6 +48,7 @@ dynamic_trunc:
   reward_bank:
     enabled: false
     matcher: knn # knn or full-bank Gaussian kde
+    distance_input: deter # deter or full RSSM feature (flattened stoch concatenated with deter)
     loss_scale_ratio: 1.0 # largest/smallest local scale; 1 gives uniform scales
     capacity: 256 # FIFO of replay references to arrival frames
     loss_quantile: 0.95 # high per-frame reward CE and a positive underestimation

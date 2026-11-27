@@ -792,8 +792,11 @@ class Dreamer(nn.Module):
                 prefix_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
                 if bank_view is not None:
                     before_bank = prefix_mask.float().sum(dim=1).mean()
+                    arrivals = imag_feat[:, 1:]
+                    if self.reward_bank_config.distance_input == "deter":
+                        arrivals = arrivals[..., -post_deter.shape[-1]:]
                     trunc_score, hits = discount_reward_prefix(
-                        trunc_score, imag_feat[:, 1:, -post_deter.shape[-1]:], bank_view, self.reward_bank_config
+                        trunc_score, arrivals, bank_view, self.reward_bank_config
                     )
                     prefix_mask = build_truncation_mask(trunc_score, threshold, self.dynamic_trunc_min_horizon)
                     metrics["imag_trunc_score"] = trunc_score.mean(dim=0)
